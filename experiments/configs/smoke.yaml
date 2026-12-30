@@ -1,0 +1,21 @@
+# A tiny run to check that selfplay.py works from end to end.
+network: {type: graph, channels: 16, blocks: 1, symmetric: true, context: true, rule_inputs: 15}
+rule_mix: {historical: 0.4, copenhagen: 0.3, old_phone: 0.1, random: 0.2}
+games: 64
+full_share: 0.25
+full_sims: 16
+quick_sims: 6
+considered: 8
+c_scale: 0.25
+max_plies: 120
+buffer: 5000
+min_buffer: 200
+positions_per_round: 600
+batch: 128
+reuse: 4
+lr: 0.001
+warmup_steps: 20
+value_weight: 1.0
+ema: 0.9
+refresh_every: 10
+checkpoint_every: 2

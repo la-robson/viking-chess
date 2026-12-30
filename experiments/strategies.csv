@@ -1,0 +1,135 @@
+rules,from_round,to_round,games,moves,ending,share
+historical,0,5,1000,83,edge,0.586
+historical,0,5,1000,83,king caught,0.403
+historical,0,5,1000,83,ring closed,0.006
+historical,0,5,1000,83,drawn,0.003
+historical,0,5,1000,83,repetition,0.002
+historical,20,40,1000,148,king caught,0.517
+historical,20,40,1000,148,edge,0.25
+historical,20,40,1000,148,ring closed,0.171
+historical,20,40,1000,148,drawn,0.057
+historical,20,40,1000,148,repetition,0.003
+historical,20,40,1000,148,defenders cannot move,0.002
+historical,60,80,1000,139,king caught,0.58
+historical,60,80,1000,139,edge,0.221
+historical,60,80,1000,139,ring closed,0.179
+historical,60,80,1000,139,drawn,0.015
+historical,60,80,1000,139,defenders cannot move,0.004
+historical,60,80,1000,139,repetition,0.001
+historical,100,120,1000,110,king caught,0.619
+historical,100,120,1000,110,edge,0.229
+historical,100,120,1000,110,ring closed,0.142
+historical,100,120,1000,110,drawn,0.006
+historical,100,120,1000,110,defenders cannot move,0.003
+historical,100,120,1000,110,repetition,0.001
+historical,150,170,1000,92,king caught,0.683
+historical,150,170,1000,92,edge,0.213
+historical,150,170,1000,92,ring closed,0.09
+historical,150,170,1000,92,repetition,0.009
+historical,150,170,1000,92,drawn,0.004
+historical,150,170,1000,92,defenders cannot move,0.001
+historical,220,240,1000,90,king caught,0.711
+historical,220,240,1000,90,edge,0.17
+historical,220,240,1000,90,ring closed,0.11
+historical,220,240,1000,90,defenders cannot move,0.005
+historical,220,240,1000,90,repetition,0.003
+historical,220,240,1000,90,drawn,0.001
+historical,280,300,1000,90,king caught,0.733
+historical,280,300,1000,90,ring closed,0.132
+historical,280,300,1000,90,edge,0.124
+historical,280,300,1000,90,repetition,0.005
+historical,280,300,1000,90,defenders cannot move,0.003
+historical,280,300,1000,90,drawn,0.003
+historical,335,355,1000,83,king caught,0.785
+historical,335,355,1000,83,edge,0.118
+historical,335,355,1000,83,ring closed,0.087
+historical,335,355,1000,83,repetition,0.006
+historical,335,355,1000,83,defenders cannot move,0.003
+historical,335,355,1000,83,drawn,0.001
+historical,405,425,1000,70,king caught,0.81
+historical,405,425,1000,70,edge,0.121
+historical,405,425,1000,70,ring closed,0.067
+historical,405,425,1000,70,repetition,0.002
+historical,540,560,1000,72,king caught,0.807
+historical,540,560,1000,72,edge,0.108
+historical,540,560,1000,72,ring closed,0.08
+historical,540,560,1000,72,repetition,0.004
+historical,540,560,1000,72,drawn,0.001
+historical,675,695,1000,77,king caught,0.834
+historical,675,695,1000,77,edge,0.105
+historical,675,695,1000,77,ring closed,0.06
+historical,675,695,1000,77,repetition,0.001
+copenhagen,0,5,889,133,corner,0.5264
+copenhagen,0,5,889,133,drawn,0.4274
+copenhagen,0,5,889,133,fort at the edge,0.0326
+copenhagen,0,5,889,133,king caught,0.0124
+copenhagen,0,5,889,133,defenders cannot move,0.0011
+copenhagen,20,40,1000,210,corner,0.367
+copenhagen,20,40,1000,210,drawn,0.291
+copenhagen,20,40,1000,210,fort at the edge,0.254
+copenhagen,20,40,1000,210,defenders cannot move,0.054
+copenhagen,20,40,1000,210,king caught,0.024
+copenhagen,20,40,1000,210,ring closed,0.009
+copenhagen,20,40,1000,210,repetition,0.001
+copenhagen,60,80,1000,234,fort at the edge,0.333
+copenhagen,60,80,1000,234,corner,0.304
+copenhagen,60,80,1000,234,drawn,0.188
+copenhagen,60,80,1000,234,defenders cannot move,0.116
+copenhagen,60,80,1000,234,king caught,0.042
+copenhagen,60,80,1000,234,ring closed,0.017
+copenhagen,100,120,1000,224,fort at the edge,0.308
+copenhagen,100,120,1000,224,corner,0.279
+copenhagen,100,120,1000,224,drawn,0.185
+copenhagen,100,120,1000,224,defenders cannot move,0.137
+copenhagen,100,120,1000,224,king caught,0.06
+copenhagen,100,120,1000,224,ring closed,0.024
+copenhagen,100,120,1000,224,repetition,0.007
+copenhagen,150,170,1000,259,corner,0.229
+copenhagen,150,170,1000,259,drawn,0.229
+copenhagen,150,170,1000,259,fort at the edge,0.222
+copenhagen,150,170,1000,259,defenders cannot move,0.201
+copenhagen,150,170,1000,259,king caught,0.064
+copenhagen,150,170,1000,259,ring closed,0.043
+copenhagen,150,170,1000,259,repetition,0.012
+copenhagen,220,240,1000,212,corner,0.407
+copenhagen,220,240,1000,212,defenders cannot move,0.234
+copenhagen,220,240,1000,212,drawn,0.124
+copenhagen,220,240,1000,212,fort at the edge,0.111
+copenhagen,220,240,1000,212,king caught,0.079
+copenhagen,220,240,1000,212,ring closed,0.037
+copenhagen,220,240,1000,212,repetition,0.008
+copenhagen,280,300,1000,173,corner,0.518
+copenhagen,280,300,1000,173,defenders cannot move,0.213
+copenhagen,280,300,1000,173,king caught,0.09
+copenhagen,280,300,1000,173,fort at the edge,0.076
+copenhagen,280,300,1000,173,drawn,0.067
+copenhagen,280,300,1000,173,ring closed,0.025
+copenhagen,280,300,1000,173,repetition,0.011
+copenhagen,335,355,1000,148,corner,0.582
+copenhagen,335,355,1000,148,defenders cannot move,0.189
+copenhagen,335,355,1000,148,king caught,0.071
+copenhagen,335,355,1000,148,fort at the edge,0.063
+copenhagen,335,355,1000,148,drawn,0.046
+copenhagen,335,355,1000,148,ring closed,0.031
+copenhagen,335,355,1000,148,repetition,0.018
+copenhagen,405,425,1000,113,corner,0.516
+copenhagen,405,425,1000,113,defenders cannot move,0.208
+copenhagen,405,425,1000,113,king caught,0.141
+copenhagen,405,425,1000,113,ring closed,0.082
+copenhagen,405,425,1000,113,fort at the edge,0.036
+copenhagen,405,425,1000,113,repetition,0.014
+copenhagen,405,425,1000,113,drawn,0.003
+copenhagen,540,560,1000,114,corner,0.431
+copenhagen,540,560,1000,114,defenders cannot move,0.21
+copenhagen,540,560,1000,114,king caught,0.192
+copenhagen,540,560,1000,114,ring closed,0.108
+copenhagen,540,560,1000,114,fort at the edge,0.047
+copenhagen,540,560,1000,114,repetition,0.008
+copenhagen,540,560,1000,114,drawn,0.004
+copenhagen,675,695,1000,131,corner,0.414
+copenhagen,675,695,1000,131,defenders cannot move,0.228
+copenhagen,675,695,1000,131,king caught,0.207
+copenhagen,675,695,1000,131,ring closed,0.099
+copenhagen,675,695,1000,131,fort at the edge,0.04
+copenhagen,675,695,1000,131,repetition,0.009
+copenhagen,675,695,1000,131,drawn,0.003

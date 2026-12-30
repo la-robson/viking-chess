@@ -1,0 +1,496 @@
+{
+  "about": "The art shared by the desktop game (theme.py) and the phone page (phone/index.html). Each sprite is a text drawing, one character per pixel, coloured by the palette; '.' is transparent. Attackers are dark, defenders are pale and kings are gold, so the sides can be told apart in any combination and without relying on hue. After an edit, run python build_phone.py.",
+  "palette": {
+    "o": "#1f3d2c",
+    "w": "#fffdf7",
+    "s": "#e2ecd9",
+    "t": "#9ad2a5",
+    "g": "#b9f5cf",
+    "k": "#23483a",
+    "d": "#8ea293",
+    "l": "#45a163",
+    "G": "#1e6a3a",
+    "y": "#f6c62b",
+    "Y": "#dc9a1a",
+    "b": "#7b4a20",
+    "B": "#4f2e13",
+    "r": "#b8691a",
+    "n": "#a8743a",
+    "a": "#6fc3ee",
+    "u": "#e9ae1c",
+    "e": "#f8df8c",
+    "p": "#faf9f3",
+    "i": "#1b2a20",
+    "R": "#c4412f",
+    "D": "#7d2620",
+    "P": "#f2a99b",
+    "M": "#56505c",
+    "T": "#d9b27c",
+    "O": "#e8812a"
+  },
+  "defaults": {"attacker": "bug", "defender": "robot", "king": "sunflower"},
+  "characters": {
+    "bug": {
+      "side": "attacker",
+      "name": "Beetle",
+      "one": "beetle",
+      "many": "beetles",
+      "sprite": [
+        "...B........B...",
+        "....B......B....",
+        ".....BBBBBB.....",
+        "....BbbbbbbB....",
+        "...BbwwbbwwbB...",
+        "...BbwBbbBwbB...",
+        "..BBBBBBBBBBBB..",
+        "B.BrrrrBBrrrrB.B",
+        ".BBrBBrBBrBBrBB.",
+        "..BrBBrBBrBBrB..",
+        "BBBrrrrBBrrrrBBB",
+        "..BrrBrBBrBrrB..",
+        "..BBrrrBBrrrBB..",
+        ".B.BBrrBBrrBB.B.",
+        "B...BBBBBBBB...B",
+        "................"
+      ],
+      "faces": {
+        "blink": {"left": 5, "top": 4, "rows": ["bbbbbb", "BBbbBB"]},
+        "happy": {"left": 5, "top": 4, "rows": ["wwbbww", "bbbbbb"]},
+        "dizzy": {"left": 5, "top": 4, "rows": ["wBbbBw", "BwbbwB"]}
+      }
+    },
+    "ladybird": {
+      "side": "attacker",
+      "name": "Ladybird",
+      "one": "ladybird",
+      "many": "ladybirds",
+      "sprite": [
+        "...ii......ii...",
+        ".....i....i.....",
+        "....iiiiiiii....",
+        "..iiRRRiiRRRii..",
+        ".iRRRRRiiRRRRRi.",
+        ".iRiiRRiiRRiiRi.",
+        "iRRiiRRiiRRiiRRi",
+        "iRRRRRRiiRRRRRRi",
+        "iRRRRiiiiiiRRRRi",
+        "iRiiiiiiiiiiiiRi",
+        "iRiiwwiiiiwwiiRi",
+        "iRRiwiiiiiiwiRRi",
+        ".iRiiiiPPiiiiRi.",
+        ".iiRiiiiiiiiRii.",
+        "...iiiiiiiiii...",
+        "...ii..ii..ii..."
+      ],
+      "faces": {
+        "blink": {"left": 4, "top": 10, "rows": ["iiiiiiii", "wwiiiiww"]},
+        "happy": {"left": 4, "top": 10, "rows": ["wwiiiiww", "iiiiiiii"]},
+        "dizzy": {"left": 4, "top": 10, "rows": ["wiiiiiiw", "iwiiiiwi"]}
+      }
+    },
+    "snail": {
+      "side": "attacker",
+      "name": "Snail",
+      "one": "snail",
+      "many": "snails",
+      "sprite": [
+        "................",
+        ".ww..ww.........",
+        ".wi..wi..BBBB...",
+        "..B..B.BBrrrrBB.",
+        "..B..B.BrrrrrrB.",
+        ".BbBBbBrrBBBBrrB",
+        "BbbbbbBrBrrrrBrB",
+        "BbbbbbBrBrBBrBrB",
+        "BbbbbbBrBrBrrBrB",
+        "BnbiibBrrBrrrBrB",
+        "BbbbbbBBrrBBBrrB",
+        ".BbbbbbBrrrrrrB.",
+        ".BbbbbbbBBBBBBBB",
+        "..BbbbbbbbbbbbbB",
+        "...BBBBBBBBBBBB.",
+        "................"
+      ],
+      "faces": {
+        "blink": {"left": 1, "top": 1, "rows": ["BB..BB", "BB..BB"]},
+        "happy": {"left": 1, "top": 1, "rows": ["ww..ww", "ii..ii"]},
+        "dizzy": {"left": 1, "top": 1, "rows": ["wi..iw", "iw..wi"]}
+      }
+    },
+    "ant": {
+      "side": "attacker",
+      "name": "Ant",
+      "one": "ant",
+      "many": "ants",
+      "sprite": [
+        "i...i...........",
+        ".i...i..........",
+        "..i..i..........",
+        ".iiiiiii........",
+        "iDDDDDDDi..iiii.",
+        "iDwwDDwwi.iDDDDi",
+        "iDwiDDwiiiDRRDDi",
+        "iDDDDDDDiDDRDDDi",
+        "iDRDiiDRiDDDDDDi",
+        "iDDDDDDDiiDDDDDi",
+        ".iiiiiiiDiiDDDi.",
+        "...iDiiiiiiiii..",
+        "..i.i..i..i.i...",
+        ".i..i..i..i..i..",
+        ".i.i...i...i..i.",
+        "................"
+      ],
+      "faces": {
+        "blink": {"left": 2, "top": 5, "rows": ["DDDDDD", "iiDDii"]},
+        "happy": {"left": 2, "top": 5, "rows": ["wwDDww", "DDDDDD"]},
+        "dizzy": {"left": 2, "top": 5, "rows": ["wiDDiw", "iwDDwi"]}
+      }
+    },
+    "mole": {
+      "side": "attacker",
+      "name": "Mole",
+      "one": "mole",
+      "many": "moles",
+      "sprite": [
+        "................",
+        ".....iiiiii.....",
+        "...iiMMMMMMii...",
+        "..iMMMMMMMMMMi..",
+        "..iMMMMMMMMMMi..",
+        ".iMMwwMMMMwwMMi.",
+        ".iMMwiMMMMiwMMi.",
+        ".iMMMMMPPMMMMMi.",
+        ".iMMMMPPPPMMMMi.",
+        ".iMMMMMPPMMMMMi.",
+        "iiiMMMMiiMMMMiii",
+        "PPPPiMMMMMMiPPPP",
+        "iPPPPiMMMMiPPPPi",
+        "BBPPBBBBBBBBPPBB",
+        "BbbbbnbbbbbnbbbB",
+        ".BBBBBBBBBBBBBB."
+      ],
+      "faces": {
+        "blink": {"left": 4, "top": 5, "rows": ["MMMMMMMM", "iiMMMMii"]},
+        "happy": {"left": 4, "top": 5, "rows": ["wwMMMMww", "MMMMMMMM"]},
+        "dizzy": {"left": 4, "top": 5, "rows": ["wiMMMMiw", "iwMMMMwi"]}
+      }
+    },
+    "robot": {
+      "side": "defender",
+      "name": "Robot",
+      "one": "robot",
+      "many": "robots",
+      "sprite": [
+        ".......oo.......",
+        "......oggo......",
+        ".......oo.......",
+        "..oooooooooooo..",
+        ".owwwwwwwwwwwwo.",
+        "oowkkkkkkkkkkwoo",
+        "otwkkkkkkkkkkwto",
+        "otwkkggkkggkkwto",
+        "oowkkggkkggkkwoo",
+        ".owkkkkkkkkkkwo.",
+        ".owwwwwwwwwwwwo.",
+        "..oooooooooooo..",
+        "....owttttwo....",
+        "...oooooooooo...",
+        "...oddoddoddo...",
+        "...oooooooooo..."
+      ],
+      "faces": {
+        "blink": {"left": 5, "top": 7, "rows": ["kkkkkk", "ggkkgg"]},
+        "happy": {"left": 4, "top": 7, "rows": ["kgkkkkgk", "gkgkkgkg"]},
+        "dizzy": {"left": 4, "top": 6, "rows": ["gkgkkgkg", "kgkkkkgk", "gkgkkgkg"]}
+      }
+    },
+    "gnome": {
+      "side": "defender",
+      "name": "Gnome",
+      "one": "gnome",
+      "many": "gnomes",
+      "sprite": [
+        ".......oo.......",
+        "......oaao......",
+        "......oaaao.....",
+        ".....oaaaao.....",
+        "....oaaaaaao....",
+        "...oaaaaaaaao...",
+        "..oooooooooooo..",
+        "..oPPoPPPPoPPo..",
+        "..oPPoPPPPoPPo..",
+        ".owwPPPTTPPPwwo.",
+        ".owwwwwPPwwwwwo.",
+        ".owwwwwwwwwwwwo.",
+        "..owwwwwwwwwwo..",
+        "..oawwwwwwwwao..",
+        "...oaawwwwaao...",
+        "...oooooooooo..."
+      ],
+      "faces": {
+        "blink": {"left": 5, "top": 7, "rows": ["PPPPPP", "oPPPPo"]},
+        "happy": {"left": 4, "top": 7, "rows": ["PoPPPPoP", "oPoPPoPo"]},
+        "dizzy": {"left": 4, "top": 7, "rows": ["oPoPPoPo", "PoPPPPoP"]}
+      }
+    },
+    "hedgehog": {
+      "side": "defender",
+      "name": "Hedgehog",
+      "one": "hedgehog",
+      "many": "hedgehogs",
+      "sprite": [
+        "................",
+        "...o..oo..o..o..",
+        "..oToToToToToo..",
+        ".ooTTTTTTTTTToo.",
+        "..oTnTTnTTnTTo..",
+        "oooTTTTTTTTTTooo",
+        ".oTTTwwwwwwTTTo.",
+        "ooTTwwwwwwwwTToo",
+        ".oTwwowwwwowwTo.",
+        "ooTwwowwwwowwToo",
+        ".oTwPwwoowwPwTo.",
+        "ooTwwwwoowwwwToo",
+        ".oTTwwwwwwwwTTo.",
+        "..oTTwwwwwwTTo..",
+        "...oooooooooo...",
+        "...oo......oo..."
+      ],
+      "faces": {
+        "blink": {"left": 5, "top": 8, "rows": ["wwwwww", "owwwwo"]},
+        "happy": {"left": 4, "top": 8, "rows": ["wowwwwow", "owowwowo"]},
+        "dizzy": {"left": 4, "top": 8, "rows": ["owowwowo", "wowwwwow"]}
+      }
+    },
+    "frog": {
+      "side": "defender",
+      "name": "Frog",
+      "one": "frog",
+      "many": "frogs",
+      "sprite": [
+        "................",
+        "..oooo....oooo..",
+        ".owwwwo..owwwwo.",
+        ".owoowo..owoowo.",
+        ".owoowoooowoowo.",
+        ".otwwttttttwwto.",
+        ".otttttttttttto.",
+        "otPttttttttttPto",
+        "otttottttttottto",
+        "ottttoooooottto.",
+        ".otttttttttttto.",
+        ".ootggggggggtoo.",
+        "otttggggggggttto",
+        "ottotggggggtotto",
+        ".oo.oooooooo.oo.",
+        "................"
+      ],
+      "faces": {
+        "blink": {"left": 2, "top": 2, "rows": ["tttto..otttt", "tttto..otttt", "oooooooooooo", "tttttttttttt"]},
+        "happy": {"left": 2, "top": 2, "rows": ["tttto..otttt", "tooto..otoot", "ottooooootto", "tttttttttttt"]},
+        "dizzy": {"left": 2, "top": 2, "rows": ["owwoo..oowwo", "woowo..owoow", "woowoooowoow", "owwottttowwo"]}
+      }
+    },
+    "duck": {
+      "side": "defender",
+      "name": "Duck",
+      "one": "duck",
+      "many": "ducks",
+      "sprite": [
+        "................",
+        ".....ooooo......",
+        "....owwwwwo.....",
+        "...owwwwwwwo....",
+        "...owowwwowo....",
+        "...owowwwowo....",
+        "...owOOOOOwo....",
+        "...oOOOOOOOo....",
+        "....orrrrro.....",
+        ".....owwwo...o..",
+        "...oowwwwwoooow.",
+        "..owwwwwwwwwwwwo",
+        ".owwwwswwwwswwwo",
+        ".owwwwwssssswwo.",
+        "..owwwwwwwwwwo..",
+        "...oooOoooOoo..."
+      ],
+      "faces": {
+        "blink": {"left": 4, "top": 4, "rows": ["wwwwwww", "wowwwow"]},
+        "happy": {"left": 4, "top": 4, "rows": ["wowwwow", "owowowo"]},
+        "dizzy": {"left": 4, "top": 4, "rows": ["owowowo", "wowwwow"]}
+      }
+    },
+    "sunflower": {
+      "side": "king",
+      "name": "Sunflower",
+      "one": "sunflower",
+      "outline": "r",
+      "sprite": [
+        ".......yy.......",
+        "....y..yy..y....",
+        "....yy.yy.yy....",
+        "....yyyyyyyy....",
+        ".yyy.yyyyyy.yyy.",
+        "..yyy.BBBB.yyy..",
+        "...yyBBBBBByy...",
+        "yyyyyBwBBwByyyyy",
+        "yyyyyBBBBBByyyyy",
+        "...yyBBwwBByy...",
+        "..yyy.BBBB.yyy..",
+        ".yyy.yyyyyy.yyy.",
+        "....yyyyyyyy....",
+        "....yy.yy.yy....",
+        "....y..yy..y....",
+        ".......yy......."
+      ],
+      "faces": {
+        "blink": {"left": 6, "top": 7, "rows": ["BBBB"]},
+        "happy": {"left": 5, "top": 7, "rows": ["BwBBwB", "BBBBBB", "BwwwwB"]},
+        "dizzy": {"left": 6, "top": 7, "rows": ["bBBb", "BBBB", "BwwB"]}
+      }
+    },
+    "toadstool": {
+      "side": "king",
+      "name": "Toadstool",
+      "one": "toadstool",
+      "outline": "u",
+      "sprite": [
+        "....y..yy..y....",
+        "....yy.yy.yy....",
+        "....YYYYYYYY....",
+        "...DDRRRRRRDD...",
+        "..DRRwwRRRRRRD..",
+        ".DRRRwwRRRwwRRD.",
+        "DRRRRRRRRRwwRRRD",
+        "DRwwRRRwwRRRRRRD",
+        "DRwwRRRwwRRRwwRD",
+        ".DDDDDDDDDDDDDD.",
+        "..BwwwwwwwwwwB..",
+        "..BwwBwwwwBwwB..",
+        "..BwwBwwwwBwwB..",
+        "..BwPwwBBwwPwB..",
+        "..BwwwwwwwwwwB..",
+        "...BBBBBBBBBB..."
+      ],
+      "faces": {
+        "blink": {"left": 4, "top": 11, "rows": ["wwwwwwww", "wBwwwwBw"]},
+        "happy": {"left": 4, "top": 11, "rows": ["wBwwwwBw", "BwBwwBwB"]},
+        "dizzy": {"left": 4, "top": 11, "rows": ["BwBwwBwB", "wBwwwwBw"]}
+      }
+    },
+    "pumpkin": {
+      "side": "king",
+      "name": "Pumpkin",
+      "one": "pumpkin",
+      "outline": "u",
+      "sprite": [
+        "....y..yy..y....",
+        "....yy.yy.yy....",
+        "....YYYYYYYY....",
+        "......bGGb......",
+        "..BBBBBbbBBBBB..",
+        ".BOOBOOOOOOBOOB.",
+        "BOOBOOOOOOOOBOOB",
+        "BOBOOOOOOOOOOBOB",
+        "BOBOOBOOOOBOOBOB",
+        "BOBOOBOOOOBOOBOB",
+        "BOBOOOOOOOOOOBOB",
+        "BOBOOBOOOOBOOBOB",
+        "BOOBOOBBBBOOBOOB",
+        "BrOOBOOOOOOBOOrB",
+        ".BrrOBOOOOBOrrB.",
+        "..BBBBBBBBBBBB.."
+      ],
+      "faces": {
+        "blink": {"left": 5, "top": 8, "rows": ["OOOOOO", "BOOOOB"]},
+        "happy": {"left": 4, "top": 8, "rows": ["OBOOOOBO", "BOBOOBOB"]},
+        "dizzy": {"left": 4, "top": 8, "rows": ["BOBOOBOB", "OBOOOOBO"]}
+      }
+    },
+    "rose": {
+      "side": "king",
+      "name": "Rose",
+      "one": "rose",
+      "outline": "u",
+      "sprite": [
+        "....y..yy..y....",
+        "....yy.yy.yy....",
+        "....YYYYYYYY....",
+        "...DRRPDDPRRD...",
+        ".DDRPPRRRRPPRDD.",
+        "DRRDDPPPPPPDDRRD",
+        "DRPDPPPPPPPPDPRD",
+        "DRPDPDPPPPDPDPRD",
+        "DRPDPDPPPPDPDPRD",
+        "DRRDPPPDDPPPDRRD",
+        ".DRRDPPPPPPDRRD.",
+        ".DRPRDDDDDDRPRD.",
+        "..DRPPRRRRPPRD..",
+        ".GGDDRRRRRRDDGG.",
+        "GllGGDDDDDDGGllG",
+        ".GGG..GGGG..GGG."
+      ],
+      "faces": {
+        "blink": {"left": 4, "top": 7, "rows": ["PPPPPPPP", "PDPPPPDP"]},
+        "happy": {"left": 4, "top": 7, "rows": ["PDDPPDDP", "PPPPPPPP", "PPDDDDPP", "DPPDDPPD"]},
+        "dizzy": {"left": 4, "top": 7, "rows": ["DPDPPDPD", "PDPPPPDP"]}
+      }
+    },
+    "viking": {
+      "side": "king",
+      "name": "Viking gnome",
+      "one": "Viking gnome",
+      "outline": "u",
+      "sprite": [
+        "w.....YYYY.....w",
+        "ww...YyyyyY...ww",
+        "eww.YyyYYyyY.wwe",
+        ".eewYyyYYyyYwee.",
+        "..eYyyyYYyyyYe..",
+        "...YyyyYYyyyY...",
+        "...YYYYYYYYYY...",
+        "...BPPPPPPPPB...",
+        "...BPBPPPPBPB...",
+        "...BPBPTTPBPB...",
+        "..BOOOOPPOOOOB..",
+        "..BOOBOOOOBOOB..",
+        "..BOOOBBBBOOOB..",
+        "...BOOOOOOOOB...",
+        "....BBOOOOBB....",
+        "......BBBB......"
+      ],
+      "faces": {
+        "blink": {"left": 4, "top": 8, "rows": ["PPPPPPPP", "PBPTTPBP"]},
+        "happy": {"left": 4, "top": 8, "rows": ["PBPPPPBP", "BPBTTBPB"]},
+        "dizzy": {"left": 4, "top": 8, "rows": ["BPBPPBPB", "PBPTTPBP"]}
+      }
+    }
+  },
+  "props": {
+    "shadow": [
+      "..iiiiiiii..",
+      "iiiiiiiiiiii",
+      "..iiiiiiii.."
+    ],
+    "sprout": [
+      "....ll",
+      "ll.lll",
+      "lllll.",
+      ".lGl..",
+      "..G...",
+      "..G..."
+    ],
+    "sun": [
+      "....uu....",
+      ".u..uu..u.",
+      "..........",
+      "...uuuu...",
+      "uu.uuuu.uu",
+      "uu.uuuu.uu",
+      "...uuuu...",
+      "..........",
+      ".u..uu..u.",
+      "....uu...."
+    ]
+  }
+}

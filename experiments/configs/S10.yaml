@@ -1,0 +1,26 @@
+# S10: S9 continued with a wider network, 96 channels instead of 64. In the first network test the
+# wider one scored 0.4 points higher, but it was never tried in self-play. grow.py adds the new
+# channels without changing the answers, so both start equally strong from the same saved point.
+# Everything else is the same. S9 carries on as the control, and both get the same training time.
+network: {type: graph, channels: 96, blocks: 6, symmetric: true, context: true, rule_inputs: 16, grown_from: 64}
+rule_mix: {historical: 0.4, copenhagen: 0.25, old_phone: 0.05, old_training: 0.05, random: 0.25}
+explore: 0.25           # share of the first policy spread evenly over every legal move
+stop_when_sure: {at: 0.95, moves: 4, play_on: 0.1}
+games: 640              # at once
+full_share: 0.25        # moves that get a full search and become training targets
+full_sims: 32
+quick_sims: 16
+considered: 16          # moves the root search starts from
+c_scale: 0.25           # how strongly the search trusts its values over the network's policy
+max_plies: 500          # longer games count as draws
+buffer: 600000
+min_buffer: 10000
+positions_per_round: 20000
+batch: 512
+reuse: 3                # times each position is trained on, on average
+lr: 0.0007
+warmup_steps: 500
+value_weight: 1.0
+ema: 0.995
+refresh_every: 100      # steps between updates of the players' network
+checkpoint_every: 5

@@ -1,0 +1,3 @@
+run,rules,from_round,to_round,games,first_moves,alike_after_4,alike_after_6
+S4,historical,405,425,800,7,0.735,0.549
+S4,copenhagen,405,425,800,2,0.894,0.831

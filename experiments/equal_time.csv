@@ -1,0 +1,6 @@
+id,net,sims,rules,opponent,games,score,margin95,as_attacker,as_defender,elo,plies,seconds
+S5@200,runs/selfplay_S5/net_00200.pt,37,historical,S4@225 (64 sims),200,0.405,0.066,0.745,0.065,-67,100,175
+S5@200,runs/selfplay_S5/net_00200.pt,37,copenhagen,S4@225 (64 sims),200,0.2,0.045,0.09,0.31,-241,157,244
+S10@585,models/S10_round585.pt,44,"historical, 21 attackers",S9@620 (64 sims),200,0.395,0.068,0.35,0.44,-74,72,95
+S10@585,models/S10_round585.pt,44,historical,S9@620 (64 sims),200,0.46,0.069,0.89,0.03,-28,77,100
+S10@585,models/S10_round585.pt,44,copenhagen,S9@620 (64 sims),200,0.41,0.064,0.29,0.53,-63,138,125

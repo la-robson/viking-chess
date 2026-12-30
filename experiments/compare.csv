@@ -1,0 +1,13 @@
+agent,temperature,matchup,games,wins,draws,losses,score,margin95,plies
+H11r,1.0,att_vs_heuristic,120,39,16,65,0.392,0.081,146.2
+H11r,1.0,def_vs_heuristic,120,56,4,60,0.483,0.088,66.3
+H11r,1.0,att_vs_def,120,74,6,40,0.642,0.084,95.3
+H11r,0.5,att_vs_heuristic,120,29,25,66,0.346,0.075,154.0
+H11r,0.5,def_vs_heuristic,120,51,11,58,0.471,0.085,97.2
+H11r,0.5,att_vs_def,120,62,10,48,0.558,0.085,96.6
+H11r,0.25,att_vs_heuristic,120,26,32,62,0.35,0.072,188.0
+H11r,0.25,def_vs_heuristic,120,56,19,45,0.546,0.082,115.0
+H11r,0.25,att_vs_def,120,48,20,52,0.483,0.082,128.9
+H14a,1.0,att_vs_heuristic,200,57,30,113,0.36,0.061,151.1
+H14a,1.0,def_vs_heuristic,200,68,34,98,0.425,0.062,147.5
+H14a,1.0,att_vs_def,200,94,21,85,0.522,0.066,117.1

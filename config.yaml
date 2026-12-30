@@ -1,0 +1,33 @@
+training_iterations: 5000
+steps_per_iteration: 4096
+checkpoint_frequency: 5
+# Max historical opponent checkpoints kept in memory per role (oldest evicted).
+# Prevents unbounded memory growth over long runs. Lower if memory is tight.
+max_pool_per_role: 10
+use_elo_ranking: false
+n_envs: 16
+
+device: auto
+network_architecture: resnet
+opponent_mcts_sims: 0
+
+rule_config:
+  king_capture_mode: "2_way_outside_throne"
+  edge_is_anvil: true
+  corner_is_anvil: true
+
+ppo_hyperparams:
+  learning_rate: 0.0003
+  n_steps: 512
+  batch_size: 128
+  n_epochs: 5
+  gamma: 0.995
+  ent_coef: 0.015
+  clip_range: 0.2
+
+policy_kwargs:
+  features_extractor_kwargs:
+    features_dim: 128
+  net_arch:
+    pi: [128, 128, 128]
+    vf: [128, 128, 128]

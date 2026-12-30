@@ -1,0 +1,49 @@
+training_iterations: 5000
+steps_per_iteration: 40960
+checkpoint_frequency: 5
+max_pool_per_role: 10
+
+# Enable Elo-based self-play balancing. train.py will defer training the side
+# that is >200 Elo ahead and sample opponents near the agent's own rating, so the
+# collapsed attacker can catch up instead of the defender running away (currently
+# ~98% defender win rate).
+use_elo_ranking: true
+n_envs: 16
+
+device: auto
+network_architecture: resnet
+opponent_mcts_sims: 0
+
+# Resume from the iter_340 checkpoints of run_20260529_190703.
+# These are the only mature pair that is BOTH rule-consistent (2_way_outside_throne)
+# AND architecture-consistent (resnet) with this config, so resuming as resnet is valid.
+# Both seeded at equal Elo so the balancing logic adapts from outcomes.
+resume_attacker_model: "runs/run_20260529_190703/models/ppo_attacker_iter_340"
+resume_attacker_elo: 1000.0
+
+resume_defender_model: "runs/run_20260529_190703/models/ppo_defender_iter_340"
+resume_defender_elo: 1000.0
+
+rule_config:
+  king_capture_mode: "2_way_outside_throne"
+  edge_is_anvil: true
+  corner_is_anvil: true
+
+# NOTE: On resume, train.py's MaskablePPO.load does not pass policy_kwargs/ppo_hyperparams,
+# so the architecture and PPO hyperparameters are inherited from the checkpoint zip.
+# These blocks are kept only for reference (they match run_20260529_190703 / config.yaml).
+ppo_hyperparams:
+  learning_rate: 0.0003
+  n_steps: 512
+  batch_size: 128
+  n_epochs: 5
+  gamma: 0.995
+  ent_coef: 0.015
+  clip_range: 0.2
+
+policy_kwargs:
+  features_extractor_kwargs:
+    features_dim: 128
+  net_arch:
+    pi: [128, 128, 128]
+    vf: [128, 128, 128]

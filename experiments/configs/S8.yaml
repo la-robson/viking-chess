@@ -1,0 +1,27 @@
+# S8: S4 continued from round 355 with one change: in the searches that become training targets, a
+# quarter of the first policy is spread evenly over every legal move, so that no move is out of reach.
+# The network started as a copy of a hand-written player and gives most moves it did not play a chance
+# near zero: under the Copenhagen rules self-play has only ever opened in 2 of the 15 different ways.
+# S4 carries on from the same saved point as the control, and both get 100 million positions of search.
+network: {type: graph, channels: 64, blocks: 6, symmetric: true, context: true, rule_inputs: 16}
+warm_start: runs/warm/S1.pt
+rule_mix: {historical: 0.4, copenhagen: 0.25, old_phone: 0.05, old_training: 0.05, random: 0.25}
+explore: 0.25           # share of the first policy spread evenly over every legal move
+games: 640              # at once
+full_share: 0.25        # moves that get a full search and become training targets
+full_sims: 32
+quick_sims: 16
+considered: 16          # moves the root search starts from
+c_scale: 0.25           # how strongly the search trusts its values over the network's policy
+max_plies: 500          # longer games count as draws
+buffer: 600000
+min_buffer: 10000
+positions_per_round: 20000
+batch: 512
+reuse: 3                # times each position is trained on, on average
+lr: 0.0007
+warmup_steps: 500
+value_weight: 1.0
+ema: 0.995
+refresh_every: 100      # steps between updates of the players' network
+checkpoint_every: 5

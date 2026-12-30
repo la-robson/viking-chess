@@ -1,0 +1,24 @@
+# S3: S2 continued from round 60 with one change: training targets come from searches of 128
+# positions instead of 64. S2 itself carries on from the same point for the same time, as
+# the control.
+network: {type: graph, channels: 64, blocks: 6, symmetric: true, context: true, rule_inputs: 16}
+warm_start: runs/warm/S1.pt
+rule_mix: {historical: 0.4, copenhagen: 0.25, old_phone: 0.05, old_training: 0.05, random: 0.25}
+games: 640              # at once
+full_share: 0.25        # moves that get a full search and become training targets
+full_sims: 128
+quick_sims: 16
+considered: 16          # moves the root search starts from
+c_scale: 0.25           # how strongly the search trusts its values over the network's policy
+max_plies: 500          # longer games count as draws
+buffer: 600000
+min_buffer: 10000
+positions_per_round: 20000
+batch: 512
+reuse: 3                # times each position is trained on, on average
+lr: 0.0007
+warmup_steps: 500
+value_weight: 1.0
+ema: 0.995
+refresh_every: 100      # steps between updates of the players' network
+checkpoint_every: 5

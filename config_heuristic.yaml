@@ -1,0 +1,52 @@
+# Heuristic training setup (December 2026), building on config_league.yaml:
+#   - fixed opponents include the two-ply heuristic player from scripted.py, which
+#     blocks open lines to a corner and keeps its king out of one-move captures,
+#     so each side meets an opponent that plays the basic tactics properly;
+#   - reward_shaping adds potential-based shaping from heuristics.py (material,
+#     the king's room and escape routes, pressure on the king), so the learner
+#     hears about progress before the game ends without changing the best strategy;
+#   - reward_mode "sparse" turns off the older shaping inside the environment.
+training_iterations: 5000
+steps_per_iteration: 8192     # one rollout: n_steps * n_envs
+checkpoint_frequency: 10
+max_pool_per_role: 10
+use_elo_ranking: false
+n_envs: 16
+save_replay_gifs: false
+
+device: cpu                   # games are played one position at a time, which is fastest on the CPU
+train_device: mps             # gradient updates run on the Mac GPU when there is one
+network_architecture: spatial
+opponent_mcts_sims: 0
+
+# Probability of meeting each fixed opponent; the rest of the games are self-play.
+fixed_opponents:
+  random: 0.05
+  scripted: 0.10
+  heuristic_soft: 0.20        # the heuristic player, moving at random a quarter of the time
+  heuristic: 0.15
+
+# Extra reward of weight * (gamma * Phi(next) - Phi(now)) per move, with gamma
+# taken from ppo_hyperparams. Phi is in roughly [-1, 1]; a win is worth 10.
+reward_shaping:
+  weight: 3.0
+
+rule_config:
+  king_capture_mode: "2_way_outside_throne"
+  edge_is_anvil: true
+  corner_is_anvil: true
+  reward_mode: "sparse"
+
+ppo_hyperparams:
+  learning_rate: 0.0003
+  n_steps: 512
+  batch_size: 256
+  n_epochs: 4
+  gamma: 0.995
+  ent_coef: 0.01
+  clip_range: 0.2
+
+policy_kwargs:
+  features_extractor_kwargs:
+    channels: 48
+    blocks: 4

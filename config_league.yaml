@@ -1,0 +1,43 @@
+# Improved training setup (December 2026):
+#   - "spatial" network: board planes, a conv tower and a conv policy head (see train.py)
+#   - fixed opponents: half of each side's games are against random and scripted
+#     players (scripted.py) instead of the other network, so blunders get punished
+#     from the first iteration and neither side can collapse unnoticed.
+# Compare with config.yaml, the original setup.
+training_iterations: 5000
+steps_per_iteration: 8192     # one rollout: n_steps * n_envs
+checkpoint_frequency: 10
+max_pool_per_role: 10
+use_elo_ranking: false
+n_envs: 16
+save_replay_gifs: false
+
+device: cpu                   # games are played one position at a time, which is fastest on the CPU
+train_device: mps             # gradient updates run on the Mac GPU when there is one (about 10x faster)
+network_architecture: spatial
+opponent_mcts_sims: 0
+
+# Probability of meeting each fixed opponent; the rest of the games are self-play.
+fixed_opponents:
+  random: 0.1
+  scripted_soft: 0.2          # the scripted player, moving at random half the time
+  scripted: 0.2
+
+rule_config:
+  king_capture_mode: "2_way_outside_throne"
+  edge_is_anvil: true
+  corner_is_anvil: true
+
+ppo_hyperparams:
+  learning_rate: 0.0003
+  n_steps: 512
+  batch_size: 256
+  n_epochs: 4
+  gamma: 0.995
+  ent_coef: 0.01
+  clip_range: 0.2
+
+policy_kwargs:
+  features_extractor_kwargs:
+    channels: 48
+    blocks: 4

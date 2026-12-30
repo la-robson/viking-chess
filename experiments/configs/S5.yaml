@@ -1,0 +1,25 @@
+# S5: S4 continued from round 160 with one change: ten layers instead of six. The four new
+# layers start out adding nothing (deepen.py), so it begins exactly as strong as S4, which
+# carries on as the control. A position costs 1.75 times as much, so S4 gets 100 million
+# positions of search and S5 57 million (and 3 million more, to start its games afresh).
+network: {type: graph, channels: 64, blocks: 10, symmetric: true, context: true, rule_inputs: 16}
+# starts from a copy of the main run with four layers added (deepen.py)
+rule_mix: {historical: 0.4, copenhagen: 0.25, old_phone: 0.05, old_training: 0.05, random: 0.25}
+games: 640              # at once
+full_share: 0.25        # moves that get a full search and become training targets
+full_sims: 32
+quick_sims: 16
+considered: 16          # moves the root search starts from
+c_scale: 0.25           # how strongly the search trusts its values over the network's policy
+max_plies: 500          # longer games count as draws
+buffer: 600000
+min_buffer: 10000
+positions_per_round: 20000
+batch: 512
+reuse: 3                # times each position is trained on, on average
+lr: 0.0007
+warmup_steps: 500
+value_weight: 1.0
+ema: 0.995
+refresh_every: 100      # steps between updates of the players' network
+checkpoint_every: 5

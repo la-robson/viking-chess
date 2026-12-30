@@ -1,0 +1,2 @@
+id,note,run,iter,env_steps_per_side,games,att_vs_random,def_vs_random,att_vs_scripted,def_vs_scripted,att_vs_heuristic,def_vs_heuristic,att_vs_def_attacker_score,att_wins_vs_def,draws_vs_def,def_wins_vs_def,reward_vs_heuristic,reward_vs_scripted,seconds
+H11r-confirm,H11r re-scored on 100 games per match-up with new seeds,run_20261221_032031,100,819200,100,1.0,1.0,0.43,0.8,0.43,0.385,0.645,62,5,33,-1.85,2.3,131

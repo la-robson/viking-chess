@@ -1,0 +1,12 @@
+# Versions the project was developed and tested with (Python 3.14.0, macOS).
+numpy==2.4.4
+gymnasium==1.2.3
+torch==2.12.0
+stable-baselines3==2.8.0
+sb3-contrib==2.8.0
+PyYAML==6.0.3
+tqdm==4.67.3          # eval_elo.py progress bars
+tensorboard==2.20.0   # training logs written by train.py
+matplotlib==3.10.9    # visualiser.py
+pillow==12.2.0        # GIF writer used by visualiser.py
+pygame-ce==2.5.7      # play_gui.py (imported as "pygame")

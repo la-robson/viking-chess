@@ -1,0 +1,7 @@
+network,params,held_out_agree,train_agree,train_gap,wins_taken,value_mse,cpu_ms_per_move,train_seconds,epochs
+res 64x6 + rays,529301,0.514,0.551,0.037,0.942,43.69,1.35,118,4
+graph 64x6 symmetric,154130,0.549,0.545,-0.004,0.909,60.37,0.93,293,4
+res 64x6 + rays + edge head,507410,0.534,0.553,0.019,0.942,52.71,2.45,110,4
+res 64x6 + rays + turns,529301,0.523,0.525,0.002,0.95,60.15,1.92,113,4
+graph 64x6,209682,0.529,0.531,0.003,0.926,61.23,0.89,213,4
+graph 96x6 symmetric,267890,0.553,0.558,0.005,0.942,59.26,1.24,355,4

@@ -1,0 +1,25 @@
+id,note,run,iter,env_steps_per_side,games,att_vs_random,def_vs_random,att_vs_scripted,def_vs_scripted,att_vs_heuristic,def_vs_heuristic,att_vs_def_attacker_score,att_wins_vs_def,draws_vs_def,def_wins_vs_def,reward_vs_heuristic,reward_vs_scripted,seconds
+H0,"May baseline: flat ResNet policy, legacy shaping, self-play + random",run_20260529_190703,340,,40,0.65,0.975,0.0,0.175,0.0,0.0,0.025,1,0,39,-10.0,-8.25,279
+H2b,H2 with the old flat ResNet policy instead of the spatial one,run_20261219_180604,49,401408,40,0.475,0.825,0.0,0.0,0.0,0.0,0.075,3,0,37,-10.0,-10.0,309
+H1,"Spatial network (board planes, conv policy head), self-play + random, legacy shaping",run_20261219_180600,59,483328,40,0.562,0.675,0.0,0.0,0.0,0.0,0.375,15,0,25,-10.0,-10.0,347
+H2,H1 + one-ply scripted opponents for half the games,run_20261219_180557,50,409600,40,0.375,0.613,0.0,0.0,0.0,0.0,0.388,15,1,24,-10.0,-10.0,352
+H5a,"Imitation only: spatial net with destination head trained to copy the heuristic player (pretrain.py), no RL",pretrained_bc,0,,40,1.0,0.975,0.375,0.35,0.075,0.0,0.9,36,0,4,-9.25,-2.75,43
+H4,"H3 plus destination-aware policy head, from scratch (stopped at iteration 30 to free a core)",run_20261220_215831,30,245760,40,0.5,0.55,0.0,0.0,0.0,0.0,0.438,17,1,22,-10.0,-10.0,55
+H5,H5a then RL with from-scratch PPO settings (stopped at iteration 20: policy drifting toward random play),run_20261220_221423,20,163840,40,0.975,0.925,0.025,0.075,0.0,0.0,0.5,20,0,20,-10.0,-9.0,36
+H8a,"Imitation only with the best network (ResNet 64x6 + rays + destination head), 8 epochs",pretrained_h8,0,,40,1.0,1.0,0.25,0.75,0.275,0.125,0.662,26,1,13,-6.0,0.0,66
+H3a,"Ablation: heuristic opponents only, no shaping",run_20261220_214411,98,802816,40,0.575,0.75,0.0,0.0,0.0,0.0,0.287,11,1,28,-10.0,-10.0,70
+H3,"Heuristic opponents + potential-based shaping, from scratch (48x4 spatial net)",run_20261220_214409,98,802816,40,0.5,0.675,0.0,0.0,0.0,0.0,0.388,15,1,24,-10.0,-10.0,74
+H3b,"Ablation: potential-based shaping only, self-play + random",run_20261220_214413,110,901120,40,0.588,0.613,0.025,0.0,0.0,0.0,0.287,11,1,28,-10.0,-9.75,77
+H9a,"Imitation only, best network, original positions plus DAgger positions from H8a's own games",pretrained_h9,0,,40,1.0,1.0,0.275,0.725,0.338,0.312,0.8,32,0,8,-3.5,0.0,62
+H6,H5 with gentle fine-tuning settings (stopped at iteration 50 to free a core),run_20261220_224122,50,409600,40,1.0,0.975,0.15,0.2,0.05,0.075,0.75,30,0,10,-8.75,-6.5,39
+H11a,"Imitation only, second DAgger round (games by H9a)",pretrained_h11,0,,40,1.0,1.0,0.425,0.85,0.312,0.312,0.738,29,1,10,-3.76,2.75,79
+H7,"H6 plus KL anchor, critic warm-up and policy ramp (48x4 network); 110 iterations",run_20261220_224747,110,901120,40,1.0,0.975,0.275,0.125,0.338,0.125,0.85,34,0,6,-5.37,-6.0,40
+H12a,"Imitation only, ResNet 96x8 + rays on all imitation and DAgger positions, 4 epochs",pretrained_h12,0,,40,1.0,1.0,0.425,0.825,0.3,0.35,0.512,19,3,18,-3.5,2.5,107
+H10,H8 with 70% fixed opponents (mostly heuristic); stopped at iteration 80 because its scores were falling,run_20261221_002021,80,655360,40,1.0,1.0,0.45,0.7,0.2,0.225,0.75,30,0,10,-5.75,1.5,62
+H8,"H8a then fine-tuned with KL anchor (decaying to 0.1), no entropy bonus; stopped at iteration 100 (90 of the continuation) because its scores were falling",run_20261221_001617,90,737280,40,1.0,1.0,0.35,0.7,0.287,0.3,0.762,30,1,9,-4.13,0.5,75
+H9,"H9a (DAgger warm start) then fine-tuned as H8; last checkpoint, iteration 192",run_20261221_002819,192,1572864,40,1.0,0.975,0.4,0.875,0.338,0.35,0.713,28,1,11,-3.12,2.75,80
+H11,"H11a (second DAgger round) then fine-tuned as H8; last checkpoint, iteration 162",run_20261221_012407,162,1327104,40,1.0,1.0,0.3,0.975,0.338,0.175,0.75,30,0,10,-4.87,2.75,81
+H13,"H11a then fine-tuned with the KL weight held at 1.0; last checkpoint, iteration 106",run_20261221_031037,106,868352,40,1.0,1.0,0.45,0.7,0.487,0.2,0.613,23,3,14,-3.13,1.5,83
+H12,"H12a (ResNet 96x8 + rays on all positions) then fine-tuned as H8; last checkpoint, iteration 96",run_20261221_021008,96,786432,40,1.0,1.0,0.5,0.8,0.388,0.3,0.7,28,0,12,-3.12,3.0,97
+H11r,"Repeat of H11 with different random draws; last checkpoint, iteration 100",run_20261221_032031,100,819200,40,1.0,1.0,0.45,0.75,0.375,0.362,0.625,25,0,15,-2.63,2.0,54
+H14a,"Imitation only, symmetric graph network on all 760k positions, 4 epochs",pretrained_h14,0,,40,1.0,1.0,0.5,0.975,0.312,0.537,0.463,16,5,19,-1.51,4.75,35

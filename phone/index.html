@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viking game</title>
+<meta name="claude:search" content="Hnefatafl (Viking chess, also called tafl) on an 11 by 11 pixel-art garden, for phone or computer. Play attackers or defenders under historical (Linnaeus) or modern Copenhagen rules, against a hand-written opponent at three levels or a small neural network trained by self-play. A coach rates and explains each move. The Learn tab shows every rule on a small animated board, has mini games for captures, escapes and basic tactics, and gives advice from your own saved games. Games are saved as move logs that can be exported as JSON lines.">
+<style>
+/* The pixel font. One drawn pixel is an eighth of the font size: 16px and 24px look sharpest. */
+@font-face{font-family:"Sprout Pixel";font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+:root{color-scheme:light dark;
+  --paper:light-dark(#faf9f3,#141d17);--ink:light-dark(#1b2a20,#e9eddf);--green:light-dark(#1e6a3a,#8bd3a0);--muted:light-dark(#5c6b60,#a3b4a7);
+  --line:light-dark(#cfdac8,#34463b);--card:light-dark(#fffdf7,#1d2a22);--edge:light-dark(#1f3d2c,#6f9480);
+  --sel:light-dark(#b9f5cf,#2b5a40);--sun:#e9ae1c;--sun-soft:light-dark(#f8df8c,#5a4a16);
+  --ok:light-dark(#1e6a3a,#45a163);--warn:#dc9a1a;--bad:light-dark(#a8392a,#d8604c);
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--pixel:"Sprout Pixel",ui-monospace,Menlo,Consolas,monospace;
+  --dashes:linear-gradient(to right,var(--line) 50%,transparent 0) left center/4px 2px repeat-x}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--serif);overflow-x:clip}
+h1,h2,h3{font:400 16px/1.2 var(--pixel);color:var(--green);margin:0}
+p{margin:0 0 10px}
+button,select{font:inherit;color:inherit}
+header{max-width:760px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 12px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:32px;line-height:1;white-space:nowrap}
+.cursor{display:inline-block;width:16px;height:28px;margin-left:12px;vertical-align:-1px;background:currentColor;animation:cursor 1.2s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+#castBtn{flex:none;padding:7px 6px 6px;margin-right:4px}#castBtn span{display:flex;justify-content:center;margin-bottom:5px}
+/* In the dark a small picture gets a patch of lawn behind it, or the dark outlines would vanish */
+.ic{display:block;flex:none;background:light-dark(transparent,#9db892)}
+nav{display:flex;gap:4px;background:linear-gradient(to right,var(--line) 50%,transparent 0) left bottom/4px 2px repeat-x}
+nav button{flex:1;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);padding:10px 4px 8px;min-height:48px;cursor:pointer;font:400 16px/1 var(--pixel)}
+nav button[aria-selected=true]{color:var(--green);border-color:var(--green)}
+main{max-width:760px;margin:0 auto;padding:12px 12px calc(32px + env(safe-area-inset-bottom))}
+section[hidden],.seg[hidden],.games[hidden],.mini[hidden]{display:none}
+.status{display:flex;align-items:center;min-height:24px;margin:2px 0 8px}
+.status b{font:400 16px/1.25 var(--pixel)}
+.status b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;vertical-align:1px;background:var(--green)}
+/* The board: the garden from theme.py as a picture, the coordinates in its hedge, then the pieces */
+.wrap{position:relative;margin:0 -8px}
+.lawn{position:absolute;inset:0;background:center/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 var(--line))}
+/* The same garden at dusk. The sunny edge squares need less colour, or they turn to mustard. */
+.lawn.edge{--dim:.74;--deep:1.35}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lawn{filter:brightness(var(--dim,.68)) saturate(var(--deep,2.1)) drop-shadow(4px 4px 0 #34463b)}}
+:root[data-theme=dark] .lawn{filter:brightness(var(--dim,.68)) saturate(var(--deep,2.1)) drop-shadow(4px 4px 0 #34463b)}
+.coords{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:400 5.5px var(--pixel);fill:#e2ecd9;text-anchor:middle}
+#board{position:relative;display:block;width:100%;height:auto;aspect-ratio:1;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.wrap.preview{outline:4px solid var(--sun);outline-offset:-1px}
+.under{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;min-height:28px;margin:10px 0 0;font-size:14px;color:var(--muted)}
+#tray{display:flex;gap:12px}#tray span{display:flex;align-items:center;gap:4px}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 2px 16px}.ctl .btn{padding-inline:0}
+/* Buttons as in the desktop game: a card with stepped corners and a hard shadow, sinking into it when pressed */
+.btn,.seg button,.pick button{border:0;border-radius:0;background:var(--card);color:var(--ink);cursor:pointer;
+  box-shadow:0 -2px var(--edge),0 2px var(--edge),-2px 0 var(--edge),2px 0 var(--edge),4px 4px 0 1px var(--line)}
+.btn{min-height:44px;font:400 12px/1.25 var(--pixel);padding:8px 2px}
+.btn:active:not(:disabled),.seg button:active,.pick button:active{transform:translate(2px,2px);box-shadow:0 -2px var(--edge),0 2px var(--edge),-2px 0 var(--edge),2px 0 var(--edge),2px 2px 0 1px var(--line)}
+.btn[aria-pressed=true],.seg button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--sel)}
+.btn.primary{background:#1e6a3a;color:#faf9f3}
+.btn:disabled{color:var(--muted);background:var(--paper);box-shadow:0 -2px var(--line),0 2px var(--line),-2px 0 var(--line),2px 0 var(--line);cursor:default}
+:is(button,select,summary,textarea):focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.card{margin:26px 0}
+.card>h3,.coachhead h3,details.card>summary,.pick h3{display:flex;align-items:center;gap:12px;text-transform:uppercase;margin-bottom:12px}
+.card>h3::after,.coachhead h3::after,details.card>summary::after,.pick h3::after{content:"";flex:1;height:2px;background:var(--dashes)}
+.rating{display:inline-block;font:400 12px/1 var(--pixel);padding:6px 8px 5px;color:#fffdf7;margin-right:8px;vertical-align:2px}
+.r-best{background:#1e6a3a}.r-good{background:#3b7a50}.r-inacc{background:#dc9a1a;color:#1b2a20}.r-mistake{background:#96520f}.r-blunder{background:#a8392a}
+.coachhead{display:flex;align-items:center;gap:12px}
+.coachhead h3{flex:1;margin:0}
+.link{background:none;border:0;color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-size:15px;min-height:44px;padding:0 2px;cursor:pointer}
+.link:disabled{opacity:.45;cursor:default}
+#theirMove{margin:0 0 6px}#theirMove:empty{display:none}
+.why{margin-top:14px}
+summary{cursor:pointer}
+.why summary{font-size:18px;font-weight:700;padding:9px 0}
+.why p{margin:8px 0}.why ul{margin:6px 0;padding-left:20px}.why li{margin:4px 0}
+.terms{display:grid;gap:6px}
+.term{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l n" "b e";column-gap:10px;font-size:14px}
+.term span:first-child{grid-area:l}.term .nn{grid-area:n;color:var(--muted);font-variant-numeric:tabular-nums}
+.term i{grid-area:b;display:block;height:8px;align-self:center}
+.term em{grid-area:e;font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.linebtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 2px 12px}
+ul.threats{margin:10px 0 0;padding-left:20px}ul.threats li{margin:3px 0}
+.muted{color:var(--muted);font-size:14px}
+.moves{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+.moves span{white-space:nowrap}
+dialog{border:0;padding:0;width:min(520px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 24px);background:var(--paper);color:var(--ink);box-shadow:0 0 0 3px var(--edge)}
+dialog::backdrop{background:#0c1410b3}
+.sheet{padding:20px 16px 22px}
+.sheet h2{font-size:24px;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;margin:8px 2px 18px}
+.seg button{min-height:48px;font:400 12px/1.25 var(--pixel);padding:6px 4px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+label.row,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.row .btn{flex:none;padding:8px 14px}
+#castNames{color:var(--muted)}
+select{font-size:16px;min-height:44px;border-radius:0;border:2px solid var(--edge);background:var(--card);padding:4px 8px;max-width:58%}
+details summary{padding:10px 0}
+details.card>summary{list-style:none;font:400 16px/1.2 var(--pixel);color:var(--green);min-height:44px;margin:0;padding:0}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▸";margin-right:-2px}details.card[open]>summary::before{content:"▾"}
+.rules{display:grid;gap:10px;margin:8px 2px 8px}
+.rules button{text-align:left;padding:9px 12px 8px;min-height:44px;border:0;border-radius:0;background:var(--card);color:var(--ink);cursor:pointer;font-size:13px;line-height:1.35;letter-spacing:-.1px;
+  box-shadow:0 -2px var(--edge),0 2px var(--edge),-2px 0 var(--edge),2px 0 var(--edge),4px 4px 0 1px var(--line)}
+.rules button b{display:block;font:400 12px/1.3 var(--pixel);margin-bottom:3px}
+.rules button[aria-pressed=true]{background:var(--sel)}
+.stuck{position:sticky;bottom:0;background:var(--paper);margin:14px 0 -22px;padding:8px 2px 24px}
+.pick h3 b{order:2;font:400 15px/1 var(--serif);text-transform:none;color:var(--ink)}
+.pick div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 9px;margin:0 2px 22px}
+.pick button{min-height:76px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.1;letter-spacing:-.1px}
+.pick .ic{width:45px;height:45px}
+.lesson{margin:14px 0}
+.lesson h4{margin:0 0 2px;font-size:17px}
+.lesson p{margin:0}
+.bars{display:grid;gap:6px;margin-top:8px}
+.bar{display:grid;grid-template-columns:5.8em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:10px;background:var(--ok)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.stat{padding:6px 0;text-align:center}
+.stat b{display:block;font:400 24px/1.3 var(--pixel)}
+.stat span{display:block;font-size:13px;line-height:1.25;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px 7px 0}
+tbody tr{background:linear-gradient(to right,var(--line) 50%,transparent 0) left bottom/4px 2px repeat-x}
+th{font-weight:400;color:var(--muted)}
+.end{background:var(--card);padding:16px 14px;margin:6px 3px 18px;text-align:center;box-shadow:0 -3px var(--edge),0 3px var(--edge),-3px 0 var(--edge),3px 0 var(--edge),6px 6px 0 1px var(--line)}
+.end h3{display:flex;align-items:center;justify-content:center;gap:14px;font-size:24px;text-transform:none;margin-bottom:8px}
+.end h3::after{display:none}.end p{margin:0}
+.end .ic{animation:hop .52s steps(4) 5 alternate}.end .ic:last-child{animation-delay:.26s}
+@keyframes hop{to{transform:translateY(-9px)}}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b2a20;color:#faf9f3;padding:10px 16px;font-size:14px;box-shadow:0 0 0 2px #6f9480;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:92vw}
+.toast.on{opacity:1}
+textarea{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospace;border-radius:0;border:2px solid var(--edge);background:var(--card);color:var(--ink);padding:8px}
+code{font-size:.9em;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+/* Learn: small boards, the examples, the mini games and the advice */
+.mini{position:relative;width:100%;max-width:420px;margin:0 auto}
+.mini svg,.cells{position:absolute;inset:0;width:100%;height:100%}
+.cells{display:grid}
+.cells button{appearance:none;background:none;border:0;border-radius:0;margin:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cells button:focus-visible{outline-offset:-3px}
+#learnSeg{margin-bottom:16px}
+#learnSet{margin:0 2px 18px}#learnSet button{min-height:44px}
+.ex{display:grid;gap:12px}
+.ex h2{font-size:16px;line-height:1.35}.ex h2:focus{outline:none}
+.ex p{margin:0}
+.exhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;color:var(--muted);font-size:14px}
+.exhead h2{color:var(--green)}
+#exCount{flex:none}
+#exBoard{max-width:300px}
+#exSay{font-weight:700}#exSay:empty{display:none}
+#mgSay{min-height:3.1em}
+.ex .ctl{margin:4px 2px 0}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.index h3{font-size:12px;color:var(--muted);margin:16px 0 8px}
+.index{margin:22px 0 28px}
+.index div{display:flex;flex-wrap:wrap;gap:10px;margin:0 2px}
+.index .btn{padding:8px 11px;min-width:44px}
+.btn[aria-current=true]{background:var(--sel)}
+details.card{margin:18px 0}details.card>summary{align-items:center}details.card[open]>summary{margin-bottom:8px}
+.games{display:grid;gap:14px;margin:0 2px 20px}
+.games button{display:grid;grid-template-columns:45px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;border:0;border-radius:0;padding:10px 12px;background:var(--card);cursor:pointer;
+  box-shadow:0 -2px var(--edge),0 2px var(--edge),-2px 0 var(--edge),2px 0 var(--edge),4px 4px 0 1px var(--line)}
+.games button:active{transform:translate(2px,2px);box-shadow:0 -2px var(--edge),0 2px var(--edge),-2px 0 var(--edge),2px 0 var(--edge),2px 2px 0 1px var(--line)}
+.games b{display:block;font:400 16px/1.3 var(--pixel);color:var(--green)}
+.games span span{display:block;font-size:15px;line-height:1.4}
+.games .muted{font-size:14px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.dots i{display:grid;place-items:center;width:22px;height:22px;box-shadow:inset 0 0 0 2px var(--line)}
+.dots i.done{box-shadow:none}.dots i.now{outline:2px solid var(--sun)}
+.dots .ic{width:22px;height:22px}
+.clock{font:400 16px/1 var(--pixel);color:var(--ink)}
+#mgPlay .mini{width:auto;margin-inline:-8px}
+.verdict{display:inline-block;font:400 12px/1 var(--pixel);padding:6px 8px 5px;color:#fffdf7;background:#1e6a3a;margin-right:8px;vertical-align:2px}
+.verdict.no{background:#96520f}
+.tip{border-left:4px solid var(--line);padding-left:12px}
+.moment{display:grid;gap:12px;margin:14px 0}
+.moment p{margin:0 0 8px}
+.key{display:inline-block;width:18px;height:8px;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 1px #1f3d2c}
+.key.mine{background:#c4412f}.key.better{background:#e9ae1c}
+/* On a phone the buttons sit right under the board, where they stay put whatever the length of the text */
+@media(max-width:639px){#learn-rules .ex>:is(#exBoard,.ctl){order:1}#learn-rules .ex>p{order:2}}
+@media(min-width:640px){
+  .ex.wide,.moment{grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:26px;align-items:start}
+  .ex.wide .mini{grid-row:1/7;margin:0;width:100%;max-width:380px}
+  #exBoard{max-width:380px}
+  .games{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>hnefatafl<span class="cursor" aria-hidden="true"></span></h1></div>
+    <button class="btn" id="castBtn" type="button"></button>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="tab-play" aria-selected="true" data-v="play">Play</button>
+    <button role="tab" id="tab-learn" aria-selected="false" data-v="learn">Learn</button>
+    <button role="tab" id="tab-games" aria-selected="false" data-v="games">My games</button>
+  </nav>
+</header>
+<main>
+  <section id="v-play">
+    <div class="status"><b id="turn">Loading the board…</b></div>
+    <div class="wrap" id="boardWrap"><div class="lawn" id="lawn"></div><svg class="coords" id="coords" viewBox="0 0 240 240" aria-hidden="true"></svg><svg id="board" viewBox="0 0 240 240" role="img" aria-label="Game board"></svg></div>
+    <div class="under"><span id="who"></span><span id="tray"></span></div>
+    <div class="ctl">
+      <button class="btn" id="hintBtn">Hint</button>
+      <button class="btn" id="undoBtn">Take back</button>
+      <button class="btn" id="threatBtn" aria-pressed="true">Threats</button>
+      <button class="btn primary" id="newBtn">New game</button>
+    </div>
+    <div class="end" id="endCard" hidden></div>
+    <div class="card" id="coachCard">
+      <div class="coachhead"><h3>Coach</h3><button class="link" id="replayBtn">Replay last move</button></div>
+      <p id="theirMove"></p>
+      <div id="review" class="muted">Make a move and the coach will rate it against the heuristic player's choice.</div>
+      <div id="explain"></div>
+      <ul class="threats" id="radar"></ul>
+    </div>
+    <details class="card"><summary>Moves</summary><div class="moves" id="moveList"></div></details>
+  </section>
+
+  <section id="v-learn" hidden>
+    <div class="seg" id="learnSeg" role="group" aria-label="What to learn"><button type="button" data-v="rules">The rules</button><button type="button" data-v="play">Mini games</button><button type="button" data-v="you">How you're doing</button></div>
+    <div class="seg" id="learnSet" role="group" aria-label="Which rules"><button type="button" data-v="historical">Historical</button><button type="button" data-v="copenhagen">Copenhagen</button></div>
+
+    <div id="learn-rules">
+      <div class="ex wide">
+        <div class="exhead"><h2 id="exTitle" tabindex="-1"></h2><span id="exCount"></span></div>
+        <p id="exText"></p>
+        <div id="exBoard"></div>
+        <p id="exSay" role="status"></p>
+        <div class="ctl three"><button type="button" class="btn" id="exBack">Back</button><button type="button" class="btn primary" id="exPlay">Play it</button><button type="button" class="btn" id="exNext">Next</button></div>
+      </div>
+      <div class="index" id="exIndex" role="navigation" aria-label="All the rules"></div>
+      <details class="card"><summary>All the rules in words</summary><div id="rulesText"></div></details>
+      <details class="card" id="gameRules" hidden><summary>The rules of your game now</summary><div id="gameRulesText"></div></details>
+      <details class="card"><summary>Tips for defenders</summary><div id="defLessons"></div></details>
+      <details class="card"><summary>Tips for attackers</summary><div id="attLessons"></div></details>
+    </div>
+
+    <div id="learn-play" hidden>
+      <div class="games" id="mgList"></div>
+      <div id="mgPlay" hidden>
+        <div class="exhead"><button type="button" class="link" id="mgBack">All mini games</button><span class="dots" id="mgDots"></span></div>
+        <div class="ex wide">
+          <h2 id="mgTitle" tabindex="-1"></h2>
+          <p id="mgAsk"></p>
+          <div id="mgBoard"></div>
+          <p id="mgSay" role="status"></p>
+          <div class="ctl two"><button type="button" class="btn" id="mgShow">Show me</button><button type="button" class="btn" id="mgNext">Skip</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="learn-you" hidden>
+      <div id="advice"></div>
+      <p class="muted" id="statLine"></p>
+      <details class="card" id="accCard"><summary>Accuracy, game by game</summary><p class="muted" id="statNote"></p><div class="bars" id="accBars"></div></details>
+      <details class="card"><summary>How the coach works</summary><p class="muted">Under each rating and hint, the explainer lists what the recommended move does, the reply the coach expects from your opponent, and the scoring terms that separate it from your move or the next best. "Show line" plays both moves on the board and then returns to the game; tap the board to stop it early. The coach is a heuristic player like the one in the training code. For every move it tries every reply, keeps the worst outcome for you, and scores the result by material and by <span id="coachTerms"></span>. It judges your moves the same way whoever you play, so it does not always agree with a self-play network. Your move is compared with its best move. <b>Best</b> means within 0.3 points; <b>Good</b> within 1.5; <b>Inaccuracy</b> within 4; a <b>Mistake</b> loses more than that; a <b>Blunder</b> hands over a forced loss or misses a win.</p></details>
+    </div>
+  </section>
+
+  <section id="v-games" hidden>
+    <div class="card">
+      <h3>Saved games</h3>
+      <p class="muted" id="storeNote">Every game is saved as you play. Each move is stored with its training action index (<code>r1*1331 + c1*121 + r2*11 + c2</code>), who played it, the coach's best move and how much you lost against it.</p>
+      <div class="ctl" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <button class="btn" id="dlBtn">Download .jsonl</button>
+        <button class="btn" id="copyBtn">Copy all as JSON lines</button>
+      </div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Rules</th><th>Side</th><th>Opponent</th><th>Result</th><th>Moves</th><th>Accuracy</th></tr></thead><tbody id="gameRows"></tbody></table></div>
+      <textarea id="exportBox" hidden readonly aria-label="Exported games"></textarea>
+    </div>
+  </section>
+</main>
+
+<dialog id="newDlg">
+  <form class="sheet" id="newForm" method="dialog">
+    <h2>New game</h2>
+    <div>Play as</div>
+    <div class="seg" id="sideSeg"><button type="button" data-v="1" aria-pressed="true"><span id="icDef"></span>Defenders</button><button type="button" data-v="0" aria-pressed="false"><span id="icAtt"></span>Attackers</button></div>
+    <div>Opponent</div>
+    <div class="seg" id="kindSeg"><button type="button" data-v="levels" aria-pressed="true">Hand-written player</button><button type="button" data-v="self-play" aria-pressed="false">Self-play network</button></div>
+    <div id="levelBox">
+    <div class="seg" id="lvlSeg"><button type="button" data-v="easy" aria-pressed="false">Easy</button><button type="button" data-v="medium" aria-pressed="true">Medium</button><button type="button" data-v="hard" aria-pressed="false">Hard</button></div>
+    <p class="muted">Easy looks one move ahead and plays a random move one time in four. Medium checks every reply and plays a random move one time in ten. Hard checks every reply and never plays at random.</p>
+    </div>
+    <div id="netBox" hidden>
+    <div>How much practice it has had</div>
+    <div class="seg" id="netSeg" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+    <p class="muted" id="netNote"></p>
+    <div>How far it looks ahead</div>
+    <div class="seg" id="lookSeg"><button type="button" data-v="1">Instinct</button><button type="button" data-v="64">64 positions</button><button type="button" data-v="256">256 positions</button></div>
+    <p class="muted" id="lookNote"></p>
+    </div>
+    <div>Rules</div>
+    <div class="rules" id="ruleSeg" role="group" aria-label="Rules"></div>
+    <details id="customRules">
+      <summary>Custom rules<span id="customNote"></span></summary>
+      <label class="row">The king escapes <select id="rEscape"><option value="edge">At any edge square</option><option value="corner">In a corner</option></select></label>
+      <label class="row">King is captured <select id="rKing"><option value="2_way_outside_throne">By 2, away from throne</option><option value="4_way">On all 4 sides</option></select></label>
+      <label class="row">Edge helps capture <select id="rEdge"><option value="none">Never</option><option value="king">The king only</option><option value="all">Every piece</option></select></label>
+      <label class="row">Empty corner helps capture <select id="rCorners"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label class="row">Pieces may cross the empty throne <select id="rThrone"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      <label class="row">King helps capture <select id="rArmed"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label class="row">The king's last guard can fall <select id="rGuard"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label class="row">A closed ring wins <select id="rRing"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label class="row">Shieldwall captures <select id="rWall"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label class="row">A fort on the edge wins <select id="rFort"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label class="row">Third repetition <select id="rRep"><option value="defenders_lose">Defenders lose</option><option value="allowed">Allowed</option></select></label>
+    </details>
+    <div class="row"><span>Characters<br><span class="muted" id="castNames"></span></span><button type="button" class="btn" id="castBtn2">Change</button></div>
+    <div class="ctl stuck" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <button class="btn" value="cancel" id="cancelNew">Cancel</button>
+      <button class="btn primary" id="startNew" type="button">Start</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="castDlg" aria-labelledby="castTitle">
+  <div class="sheet">
+    <h2 id="castTitle">Characters</h2>
+    <div class="pick" id="castRows"></div>
+    <div class="ctl" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0">
+      <button class="btn" type="button" id="castRandom">Surprise me</button>
+      <button class="btn primary" type="button" id="castDone">Done</button>
+    </div>
+  </div>
+</dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprites"></defs></svg>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="engine.js"></script>
+<script src="learn.js"></script>
+<script src="net.js"></script>
+<script src="models/index.js"></script>
+<script>
+/* ART:START - written by build_phone.py from characters.json and theme.py. Do not edit it here. */
+const ART = {
+"palette":{"o":"#1f3d2c","w":"#fffdf7","s":"#e2ecd9","t":"#9ad2a5","g":"#b9f5cf","k":"#23483a","d":"#8ea293","l":"#45a163","G":"#1e6a3a","y":"#f6c62b","Y":"#dc9a1a","b":"#7b4a20","B":"#4f2e13","r":"#b8691a","n":"#a8743a","a":"#6fc3ee","u":"#e9ae1c","e":"#f8df8c","p":"#faf9f3","i":"#1b2a20","R":"#c4412f","D":"#7d2620","P":"#f2a99b","M":"#56505c","T":"#d9b27c","O":"#e8812a"},
+"defaults":{"attacker":"bug","defender":"robot","king":"sunflower"},
+"characters":{
+  "bug":{"side":"attacker","name":"Beetle","one":"beetle","many":"beetles","sprite":["...B........B...","....B......B....",".....BBBBBB.....","....BbbbbbbB....","...BbwwbbwwbB...","...BbwBbbBwbB...","..BBBBBBBBBBBB..","B.BrrrrBBrrrrB.B",".BBrBBrBBrBBrBB.","..BrBBrBBrBBrB..","BBBrrrrBBrrrrBBB","..BrrBrBBrBrrB..","..BBrrrBBrrrBB..",".B.BBrrBBrrBB.B.","B...BBBBBBBB...B","................"],"faces":{"blink":{"left":5,"top":4,"rows":["bbbbbb","BBbbBB"]},"happy":{"left":5,"top":4,"rows":["wwbbww","bbbbbb"]},"dizzy":{"left":5,"top":4,"rows":["wBbbBw","BwbbwB"]}}},
+  "ladybird":{"side":"attacker","name":"Ladybird","one":"ladybird","many":"ladybirds","sprite":["...ii......ii...",".....i....i.....","....iiiiiiii....","..iiRRRiiRRRii..",".iRRRRRiiRRRRRi.",".iRiiRRiiRRiiRi.","iRRiiRRiiRRiiRRi","iRRRRRRiiRRRRRRi","iRRRRiiiiiiRRRRi","iRiiiiiiiiiiiiRi","iRiiwwiiiiwwiiRi","iRRiwiiiiiiwiRRi",".iRiiiiPPiiiiRi.",".iiRiiiiiiiiRii.","...iiiiiiiiii...","...ii..ii..ii..."],"faces":{"blink":{"left":4,"top":10,"rows":["iiiiiiii","wwiiiiww"]},"happy":{"left":4,"top":10,"rows":["wwiiiiww","iiiiiiii"]},"dizzy":{"left":4,"top":10,"rows":["wiiiiiiw","iwiiiiwi"]}}},
+  "snail":{"side":"attacker","name":"Snail","one":"snail","many":"snails","sprite":["................",".ww..ww.........",".wi..wi..BBBB...","..B..B.BBrrrrBB.","..B..B.BrrrrrrB.",".BbBBbBrrBBBBrrB","BbbbbbBrBrrrrBrB","BbbbbbBrBrBBrBrB","BbbbbbBrBrBrrBrB","BnbiibBrrBrrrBrB","BbbbbbBBrrBBBrrB",".BbbbbbBrrrrrrB.",".BbbbbbbBBBBBBBB","..BbbbbbbbbbbbbB","...BBBBBBBBBBBB.","................"],"faces":{"blink":{"left":1,"top":1,"rows":["BB..BB","BB..BB"]},"happy":{"left":1,"top":1,"rows":["ww..ww","ii..ii"]},"dizzy":{"left":1,"top":1,"rows":["wi..iw","iw..wi"]}}},
+  "ant":{"side":"attacker","name":"Ant","one":"ant","many":"ants","sprite":["i...i...........",".i...i..........","..i..i..........",".iiiiiii........","iDDDDDDDi..iiii.","iDwwDDwwi.iDDDDi","iDwiDDwiiiDRRDDi","iDDDDDDDiDDRDDDi","iDRDiiDRiDDDDDDi","iDDDDDDDiiDDDDDi",".iiiiiiiDiiDDDi.","...iDiiiiiiiii..","..i.i..i..i.i...",".i..i..i..i..i..",".i.i...i...i..i.","................"],"faces":{"blink":{"left":2,"top":5,"rows":["DDDDDD","iiDDii"]},"happy":{"left":2,"top":5,"rows":["wwDDww","DDDDDD"]},"dizzy":{"left":2,"top":5,"rows":["wiDDiw","iwDDwi"]}}},
+  "mole":{"side":"attacker","name":"Mole","one":"mole","many":"moles","sprite":["................",".....iiiiii.....","...iiMMMMMMii...","..iMMMMMMMMMMi..","..iMMMMMMMMMMi..",".iMMwwMMMMwwMMi.",".iMMwiMMMMiwMMi.",".iMMMMMPPMMMMMi.",".iMMMMPPPPMMMMi.",".iMMMMMPPMMMMMi.","iiiMMMMiiMMMMiii","PPPPiMMMMMMiPPPP","iPPPPiMMMMiPPPPi","BBPPBBBBBBBBPPBB","BbbbbnbbbbbnbbbB",".BBBBBBBBBBBBBB."],"faces":{"blink":{"left":4,"top":5,"rows":["MMMMMMMM","iiMMMMii"]},"happy":{"left":4,"top":5,"rows":["wwMMMMww","MMMMMMMM"]},"dizzy":{"left":4,"top":5,"rows":["wiMMMMiw","iwMMMMwi"]}}},
+  "robot":{"side":"defender","name":"Robot","one":"robot","many":"robots","sprite":[".......oo.......","......oggo......",".......oo.......","..oooooooooooo..",".owwwwwwwwwwwwo.","oowkkkkkkkkkkwoo","otwkkkkkkkkkkwto","otwkkggkkggkkwto","oowkkggkkggkkwoo",".owkkkkkkkkkkwo.",".owwwwwwwwwwwwo.","..oooooooooooo..","....owttttwo....","...oooooooooo...","...oddoddoddo...","...oooooooooo..."],"faces":{"blink":{"left":5,"top":7,"rows":["kkkkkk","ggkkgg"]},"happy":{"left":4,"top":7,"rows":["kgkkkkgk","gkgkkgkg"]},"dizzy":{"left":4,"top":6,"rows":["gkgkkgkg","kgkkkkgk","gkgkkgkg"]}}},
+  "gnome":{"side":"defender","name":"Gnome","one":"gnome","many":"gnomes","sprite":[".......oo.......","......oaao......","......oaaao.....",".....oaaaao.....","....oaaaaaao....","...oaaaaaaaao...","..oooooooooooo..","..oPPoPPPPoPPo..","..oPPoPPPPoPPo..",".owwPPPTTPPPwwo.",".owwwwwPPwwwwwo.",".owwwwwwwwwwwwo.","..owwwwwwwwwwo..","..oawwwwwwwwao..","...oaawwwwaao...","...oooooooooo..."],"faces":{"blink":{"left":5,"top":7,"rows":["PPPPPP","oPPPPo"]},"happy":{"left":4,"top":7,"rows":["PoPPPPoP","oPoPPoPo"]},"dizzy":{"left":4,"top":7,"rows":["oPoPPoPo","PoPPPPoP"]}}},
+  "hedgehog":{"side":"defender","name":"Hedgehog","one":"hedgehog","many":"hedgehogs","sprite":["................","...o..oo..o..o..","..oToToToToToo..",".ooTTTTTTTTTToo.","..oTnTTnTTnTTo..","oooTTTTTTTTTTooo",".oTTTwwwwwwTTTo.","ooTTwwwwwwwwTToo",".oTwwowwwwowwTo.","ooTwwowwwwowwToo",".oTwPwwoowwPwTo.","ooTwwwwoowwwwToo",".oTTwwwwwwwwTTo.","..oTTwwwwwwTTo..","...oooooooooo...","...oo......oo..."],"faces":{"blink":{"left":5,"top":8,"rows":["wwwwww","owwwwo"]},"happy":{"left":4,"top":8,"rows":["wowwwwow","owowwowo"]},"dizzy":{"left":4,"top":8,"rows":["owowwowo","wowwwwow"]}}},
+  "frog":{"side":"defender","name":"Frog","one":"frog","many":"frogs","sprite":["................","..oooo....oooo..",".owwwwo..owwwwo.",".owoowo..owoowo.",".owoowoooowoowo.",".otwwttttttwwto.",".otttttttttttto.","otPttttttttttPto","otttottttttottto","ottttoooooottto.",".otttttttttttto.",".ootggggggggtoo.","otttggggggggttto","ottotggggggtotto",".oo.oooooooo.oo.","................"],"faces":{"blink":{"left":2,"top":2,"rows":["tttto..otttt","tttto..otttt","oooooooooooo","tttttttttttt"]},"happy":{"left":2,"top":2,"rows":["tttto..otttt","tooto..otoot","ottooooootto","tttttttttttt"]},"dizzy":{"left":2,"top":2,"rows":["owwoo..oowwo","woowo..owoow","woowoooowoow","owwottttowwo"]}}},
+  "duck":{"side":"defender","name":"Duck","one":"duck","many":"ducks","sprite":["................",".....ooooo......","....owwwwwo.....","...owwwwwwwo....","...owowwwowo....","...owowwwowo....","...owOOOOOwo....","...oOOOOOOOo....","....orrrrro.....",".....owwwo...o..","...oowwwwwoooow.","..owwwwwwwwwwwwo",".owwwwswwwwswwwo",".owwwwwssssswwo.","..owwwwwwwwwwo..","...oooOoooOoo..."],"faces":{"blink":{"left":4,"top":4,"rows":["wwwwwww","wowwwow"]},"happy":{"left":4,"top":4,"rows":["wowwwow","owowowo"]},"dizzy":{"left":4,"top":4,"rows":["owowowo","wowwwow"]}}},
+  "sunflower":{"side":"king","name":"Sunflower","one":"sunflower","outline":"r","sprite":[".......yy.......","....y..yy..y....","....yy.yy.yy....","....yyyyyyyy....",".yyy.yyyyyy.yyy.","..yyy.BBBB.yyy..","...yyBBBBBByy...","yyyyyBwBBwByyyyy","yyyyyBBBBBByyyyy","...yyBBwwBByy...","..yyy.BBBB.yyy..",".yyy.yyyyyy.yyy.","....yyyyyyyy....","....yy.yy.yy....","....y..yy..y....",".......yy......."],"faces":{"blink":{"left":6,"top":7,"rows":["BBBB"]},"happy":{"left":5,"top":7,"rows":["BwBBwB","BBBBBB","BwwwwB"]},"dizzy":{"left":6,"top":7,"rows":["bBBb","BBBB","BwwB"]}}},
+  "toadstool":{"side":"king","name":"Toadstool","one":"toadstool","outline":"u","sprite":["....y..yy..y....","....yy.yy.yy....","....YYYYYYYY....","...DDRRRRRRDD...","..DRRwwRRRRRRD..",".DRRRwwRRRwwRRD.","DRRRRRRRRRwwRRRD","DRwwRRRwwRRRRRRD","DRwwRRRwwRRRwwRD",".DDDDDDDDDDDDDD.","..BwwwwwwwwwwB..","..BwwBwwwwBwwB..","..BwwBwwwwBwwB..","..BwPwwBBwwPwB..","..BwwwwwwwwwwB..","...BBBBBBBBBB..."],"faces":{"blink":{"left":4,"top":11,"rows":["wwwwwwww","wBwwwwBw"]},"happy":{"left":4,"top":11,"rows":["wBwwwwBw","BwBwwBwB"]},"dizzy":{"left":4,"top":11,"rows":["BwBwwBwB","wBwwwwBw"]}}},
+  "pumpkin":{"side":"king","name":"Pumpkin","one":"pumpkin","outline":"u","sprite":["....y..yy..y....","....yy.yy.yy....","....YYYYYYYY....","......bGGb......","..BBBBBbbBBBBB..",".BOOBOOOOOOBOOB.","BOOBOOOOOOOOBOOB","BOBOOOOOOOOOOBOB","BOBOOBOOOOBOOBOB","BOBOOBOOOOBOOBOB","BOBOOOOOOOOOOBOB","BOBOOBOOOOBOOBOB","BOOBOOBBBBOOBOOB","BrOOBOOOOOOBOOrB",".BrrOBOOOOBOrrB.","..BBBBBBBBBBBB.."],"faces":{"blink":{"left":5,"top":8,"rows":["OOOOOO","BOOOOB"]},"happy":{"left":4,"top":8,"rows":["OBOOOOBO","BOBOOBOB"]},"dizzy":{"left":4,"top":8,"rows":["BOBOOBOB","OBOOOOBO"]}}},
+  "rose":{"side":"king","name":"Rose","one":"rose","outline":"u","sprite":["....y..yy..y....","....yy.yy.yy....","....YYYYYYYY....","...DRRPDDPRRD...",".DDRPPRRRRPPRDD.","DRRDDPPPPPPDDRRD","DRPDPPPPPPPPDPRD","DRPDPDPPPPDPDPRD","DRPDPDPPPPDPDPRD","DRRDPPPDDPPPDRRD",".DRRDPPPPPPDRRD.",".DRPRDDDDDDRPRD.","..DRPPRRRRPPRD..",".GGDDRRRRRRDDGG.","GllGGDDDDDDGGllG",".GGG..GGGG..GGG."],"faces":{"blink":{"left":4,"top":7,"rows":["PPPPPPPP","PDPPPPDP"]},"happy":{"left":4,"top":7,"rows":["PDDPPDDP","PPPPPPPP","PPDDDDPP","DPPDDPPD"]},"dizzy":{"left":4,"top":7,"rows":["DPDPPDPD","PDPPPPDP"]}}},
+  "viking":{"side":"king","name":"Viking gnome","one":"Viking gnome","outline":"u","sprite":["w.....YYYY.....w","ww...YyyyyY...ww","eww.YyyYYyyY.wwe",".eewYyyYYyyYwee.","..eYyyyYYyyyYe..","...YyyyYYyyyY...","...YYYYYYYYYY...","...BPPPPPPPPB...","...BPBPPPPBPB...","...BPBPTTPBPB...","..BOOOOPPOOOOB..","..BOOBOOOOBOOB..","..BOOOBBBBOOOB..","...BOOOOOOOOB...","....BBOOOOBB....","......BBBB......"],"faces":{"blink":{"left":4,"top":8,"rows":["PPPPPPPP","PBPTTPBP"]},"happy":{"left":4,"top":8,"rows":["PBPPPPBP","BPBTTBPB"]},"dizzy":{"left":4,"top":8,"rows":["BPBPPBPB","PBPTTPBP"]}}}
+},
+"props":{"shadow":["..iiiiiiii..","iiiiiiiiiiii","..iiiiiiii.."],"sprout":["....ll","ll.lll","lllll.",".lGl..","..G...","..G..."],"sun":["....uu....",".u..uu..u.","..........","...uuuu...","uu.uuuu.uu","uu.uuuu.uu","...uuuu...","..........",".u..uu..u.","....uu...."]}
+};
+// The empty board, by where the king escapes
+const BOARDS = {
+"corner":"data:image/png;base64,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",
+"edge":"data:image/png;base64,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",
+};
+/* ART:END */
+</script>
+<script>
+{
+const T = self.Tafl;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SIDE = ["Attackers", "Defenders"], WHO = ["attackers", "defenders"];
+const LEVELS = { easy: { depth: 1, epsilon: 0.25 }, medium: { depth: 2, epsilon: 0.1 }, hard: { depth: 2, epsilon: 0 } };
+const LV_NAME = { easy: "Easy", medium: "Medium", hard: "Hard" };
+// The saved versions of the self-play network, oldest first (models/index.js). Without them there are only the levels.
+const VERSIONS = self.TaflNet && self.TaflVersions || [];
+const LOOK_AHEAD = { 1: "Plays the first move it thinks of.", 64: "Looks at 64 positions before each move.", 256: "Looks at 256 positions before each move, which takes the longest." };
+const OPENING = 3; // a network's first moves are drawn from the good ones, so that games differ
+const isNet = o => o?.kind === "self-play";
+// "Hard", or "Self-play round 90, sees 64"
+function opponentName(o) {
+  if (!isNet(o)) return LV_NAME[o?.level] || "";
+  const round = String(o.name).split("@")[1], sims = o.search?.simulations;
+  return (round === "0" ? "Before self-play" : "Self-play round " + round) + (sims === 1 ? ", instinct" : sims ? ", sees " + sims : "");
+}
+const GUARD_SET = new Set([2, 12, 22, 8, 20, 32, 88, 100, 112, 98, 108, 118]);
+const LETTERS = "abcdefghijk";
+const nm = i => LETTERS[i % 11] + (11 - Math.floor(i / 11));
+const mvName = m => nm((m / 121) | 0) + "–" + nm(m % 121);
+const join = a => a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+let S = { view: "play", game: null, threats: true, sel: -1, hint: null, review: null, games: [], busy: false, loading: false, failed: false };
+let board = null, analysis = null, pendingSide = 1, pendingLevel = "medium", pendingRules = T.PRESETS.historical;
+let pendingKind = "levels", pendingNet = VERSIONS.at(-1)?.id, pendingLook = 64;
+
+/* ---------- game state ---------- */
+const pendingOpponent = () => pendingKind === "self-play" ? { kind: "self-play", name: pendingNet, search: { kind: "gumbel", simulations: pendingLook } }
+  : { kind: "heuristic-js", level: pendingLevel, ...LEVELS[pendingLevel] };
+function newRecord(humanPlayer, opponent, rules) {
+  const t = Date.now();
+  return {
+    v: 1, id: "g" + uid(), startedAt: t, updatedAt: t, endedAt: null,
+    game: "hnefatafl_11x11", start: "standard_11x11", encoding: "r1*1331+c1*121+r2*11+c2",
+    rules, humanPlayer, humanSide: WHO[humanPlayer],
+    opponent,
+    coach: true, hintsUsed: 0, moves: [], takebacks: [], result: null,
+  };
+}
+const turnOf = g => g.moves.length % 2; // attackers move on even plies
+function replay(g) {
+  const b = T.startBoard();
+  for (const mv of g.moves) T.play(b, mv.a, g.rules);
+  return b;
+}
+const REASON = { captured: "king_captured", ring: "encircled", escaped: "king_escaped", fort: "edge_fort" };
+// How often the current position has come up, and the positions seen twice: a third time loses for the defenders.
+const past = g => T.repetition(g.moves.map(m => m.a), g.rules);
+function outcome(g, b, lastUndo) {
+  const R = g.rules;
+  if (lastUndo && lastUndo.win >= 0) return { winner: lastUndo.win, reason: REASON[lastUndo.how] };
+  if (past(g).count >= 3) return { winner: 0, reason: "repetition" };
+  if (g.moves.length >= R.maxPlies) return { winner: null, reason: "move_cap" };
+  const side = turnOf(g);
+  if (!T.hasAnyMove(b, side, R)) return { winner: 1 - side, reason: "no_legal_moves" };
+  return null;
+}
+
+/* ---------- the rules in words ---------- */
+const RULE_SETS = [
+  ["historical", "Historical (Linnaeus, 1732)", "Escape at any edge; two attackers catch the king."],
+  ["copenhagen", "Copenhagen (modern tournament)", "Escape in a corner; it takes four to catch the king."],
+  ["old_phone", "Earlier version of this game", "Escape in a corner; the edge helps catch the king."],
+];
+const RULE_KEYS = Object.keys(T.PRESETS.historical).filter(k => k !== "preset" && k !== "maxPlies");
+// The preset a rules object amounts to, or "custom". Games from before the presets have fewer keys.
+function presetOf(R) {
+  const full = { ...T.PRESETS.old_phone, ...R }, keys = RULE_KEYS.filter(k => k !== "guardFalls" || !R.preset || k in R); // (guardFalls came last)
+  return RULE_SETS.map(r => r[0]).find(name => keys.every(k => full[k] === T.PRESETS[name][k])) || "custom";
+}
+const RULE_NAME = { historical: "Historical", copenhagen: "Copenhagen", old_phone: "Earlier rules", custom: "Custom rules" };
+const byEdge = R => R.escape === "edge";
+const goalWords = R => byEdge(R) ? { the: "the edge", a: "the edge", two: "two ways to the edge", open: "open two ways out" } : { the: "the corner", a: "a corner", two: "two corners", open: "open two corners" };
+// What the move m, which wins for the side that plays it, does
+const winWords = (R, how) => ({ captured: "capture the king", ring: "close the ring", escaped: "escape", fort: "complete a fort on the edge", repetition: "repeat the position a third time" })[how];
+function rulesHtml(R) {
+  const edge = byEdge(R), four = R.kingCapture === "4_way", hard = R.edgeHostile === "all" || R.edgeHostile === "king";
+  const p = [];
+  p.push(`<b>${esc(RULE_NAME[presetOf(R)])}.</b> The <b>defenders</b> (the pale ${esc(many("defender"))} and the golden ${esc(one("king"))} king) win when the king reaches ` +
+    (edge ? "any square on the edge of the board, marked in sunny yellow." : "any of the four sunny corner squares.") +
+    ` The <b>attackers</b> (the dark ${esc(many("attacker"))}) win by capturing the king${R.encirclement ? ", or by closing a ring around him and every defender" : ""}. Attackers move first.`);
+  p.push(`Every piece slides any distance in a straight line, like a rook. Only the king may stop on the throne in the middle${edge ? "" : " or on a corner"}. ` +
+    (R.thronePassable ? "Other pieces may slide across the throne when it is empty." : "No other piece may slide across the throne."));
+  p.push("You capture a piece by trapping it between two of yours in a line, and it has to be your move that closes the trap: stepping between two enemies is safe. " +
+    (!edge && R.cornersHostile ? "An empty corner, or the empty throne, can stand in for one of your pieces. " : "The empty throne can stand in for one of your pieces. ") +
+    (R.edgeHostile === "all" ? "So can the edge of the board. " : "The edge of the board does not capture " + (R.edgeHostile === "king" ? "ordinary pieces. " : "anything. ")) +
+    (R.kingArmed ? "The king captures like any other piece." : R.preset ? "The king takes no part in captures." : "The king captures when he moves, but does not help other pieces."));
+  p.push((four ? "The king is caught only when he is held on all four sides; beside the throne, three attackers and the empty throne do it."
+    : "Away from the throne the king is caught the same way, by two attackers on opposite sides; beside the throne it takes three, and on the throne four.") +
+    (edge ? "" : four ? (hard ? " On the edge of the board, the edge counts as one of the four." : " On the edge of the board nothing can stand behind him, so he cannot be caught there.")
+      : hard ? " The board edge also counts against the king, so a king standing on the edge is captured by a single attacker moving next to him from the inside." : ""));
+  if (R.guardFalls) p.push("<b>Last guard:</b> when the king is on his throne with attackers on three sides, his defender on the fourth side can be captured against him.");
+  if (R.shieldwall) p.push(`<b>Shieldwall:</b> two or more pieces side by side on the edge are captured together when each has an enemy in front of it and an enemy closes both ends of the row${!edge && R.cornersHostile ? " (an empty corner will do for one end)" : ""}. A king in the row is not captured.`);
+  if (R.edgeFort && !edge) p.push("<b>Edge fort:</b> the king also wins on the edge if he can still move there and is walled in by defenders that no attacker could ever capture.");
+  if (R.encirclement) p.push("<b>Ring:</b> the attackers win at once when their pieces cut the king and every defender off from the edge of the board. Attackers who touch at the corners leave no gap.");
+  p.push((R.repetition === "defenders_lose" ? "When a position comes up for the third time, the defenders lose, so it is up to them to play something else. " : "") +
+    `A side with no legal move loses, and a game of ${R.maxPlies} moves is a draw.`);
+  return p.map(t => `<p>${t}</p>`).join("") +
+    `<p class="muted">No complete rules for 11×11 Hnefatafl survive. The Historical set applies Linnaeus's 1732 notes on the 9×9 game; its ring and repetition rules are modern additions.</p>`;
+}
+function lessonsHtml(R, side) {
+  const edge = byEdge(R), four = R.kingCapture === "4_way", hard = R.edgeHostile === "all" || R.edgeHostile === "king", out = [];
+  const add = (title, text) => out.push(`<div class="lesson"><h4>${title}</h4><p>${text}</p></div>`);
+  if (side === 1) {
+    add("Count the king's open lines every turn", edge
+      ? "If the king can slide straight to the edge, you win on your move. The attackers will always block a single open line, so the real weapon is the <b>fork</b>: move the king to a square with two clear lines to the edge at once. One move can't block both."
+      : "If the king can slide straight into a corner, you win on your move. The attackers will always block a single open line, so the real weapon is the <b>fork</b>: move the king to a square from which two corners are open at once. One move can't block both.");
+    add("Move early, before the net closes", edge
+      ? "The attackers start in four groups with gaps between them. Use the opening to get defenders out of the king's way and bring him to a row or column that is still clear."
+      : "The attackers start spread out and need several moves to guard the corners. Use the opening to get defenders out of the king's way and get the king off the throne towards the side with the fewest attackers.");
+    if (edge || (!four && !hard)) add("Look on both sides before the king moves", "In the open he is as easy to catch as any other piece: one attacker beside him and a clear path to the square opposite is enough. Next to the throne he is safer, and on it safest.");
+    else if (!four) add("Stay off the edge unless you are escaping", "With a hostile edge, a king on the edge falls to one attacker. Slide the king to the edge only when that move opens a corner the attackers can't close.");
+    else if (hard) add("Mind the edge", "The edge counts as one of the four sides, so a king there needs only three attackers around him.");
+    else add("The edge is a good place for the king", "He cannot be captured there. Run along it towards a corner" + (R.edgeFort ? ", or build a fort around him" : "") + (R.encirclement ? ", but break out before the attackers close a ring." : "."));
+    add("Your pieces are bodyguards and blockers", `You have 12 pieces against 24, so don't trade for the sake of it. Put defenders next to the king so attackers can't get ${four ? "all round him" : "both sides of him"}, and use them to capture attackers who come to block your lines.`);
+    if (R.repetition === "defenders_lose") add("Don't shuffle back and forth", "The third time a position comes up, you lose. The coach warns you when a move would do that.");
+  } else {
+    add("First job: check the king's lines", edge
+      ? "Before anything else, look for a clear line from the king to the edge, and for a square he could reach next move with two clear lines at once. Block those, or you lose on the spot."
+      : "Before anything else, look for an open line from the king to a corner, and for a square the king could reach next move that opens two corners at once. Block those, or you lose on the spot.");
+    if (edge) add("Cover the rows and columns, not the corners", "He can win anywhere on the edge, so pieces parked at the corners do little. Every row and column he can slide along needs an attacker in the way.");
+    else add("Guard the corners", "Three attackers on the squares just off each corner (for the top-left corner: c11, b10 and a9) seal it. The heuristic player gets a bonus for each piece on these guard squares.");
+    add("Build the ring, then tighten it", "Don't chase captures early. Spread out so every row and column out of the centre is covered, then move inwards. Each defender taken makes the king easier to trap." + (R.encirclement ? " If the ring closes around the king and every defender, you have won." : ""));
+    if (four) add("Surround the king", "You need an attacker on each of his four sides" + (hard && !edge ? ", though the edge of the board counts as one" : "") + ". Beside the empty throne three are enough." + (hard || edge ? "" : " He can't be caught on the edge, so keep him in the middle."));
+    else add("Sandwich the king", "Away from the throne you need just two attackers on opposite sides of the king" + (hard && !edge ? ", or one when he is on the edge" : "") + ". Put one attacker beside him and keep another ready to slide into the square opposite.");
+  }
+  return out.join("");
+}
+function renderRules() {
+  const R = S.game.rules, chosen = learnRules();
+  $("rulesText").innerHTML = rulesHtml(chosen);
+  $("defLessons").innerHTML = lessonsHtml(chosen, 1); $("attLessons").innerHTML = lessonsHtml(chosen, 0);
+  $("gameRules").hidden = L.SETS.includes(presetOf(R)); // a game under other rules than the two on offer in Learn
+  $("gameRulesText").innerHTML = rulesHtml(R);
+  $("coachTerms").textContent = byEdge(R) ? "how close the king is to the edge, how many open lines and forks he has, and how many attackers surround him"
+    : "how close the king is to a corner, how many open corner lines and forks he has, how many attackers surround him and how many corner guard squares the attackers hold";
+  $("lawn").style.backgroundImage = `url("${BOARDS[byEdge(R) ? "edge" : "corner"]}")`;
+  $("lawn").classList.toggle("edge", byEdge(R));
+}
+
+/* ---------- coach ---------- */
+function effects(b, m, me, R, twice) {
+  const good = [], bad = [], G = goalWords(R);
+  const third = T.repeats(b, m, R, twice);
+  const k0 = T.kingSquare(b), routes0 = T.openRoutes(b, k0, R).length, forks0 = routes0 ? 0 : T.forkSquares(b, k0, R).length;
+  const dist0 = T.kingDistance(b, k0, 6, R), hang0 = new Set(T.hanging(b, me, R));
+  let adj0 = 0; for (const d of [-11, 11, -1, 1]) if (b[k0 + d] === T.ATT && Math.abs((k0 % 11) - ((k0 + d) % 11)) <= 1) adj0++;
+  const u = T.play(b, m, R);
+  const from = (m / 121) | 0, to = m % 121;
+  if (u.win === me) {
+    good.push({ escaped: "takes the king to " + G.the + " and wins", captured: "captures the king and wins", ring: "closes the ring around the king and every defender, and wins", fort: "completes a fort nobody can break, and wins" }[u.how]);
+    T.unplay(b, u); return { good, bad };
+  }
+  if (third) { if (me) bad.push("repeats the position for the third time, which loses"); else good.push("repeats the position for the third time and wins"); T.unplay(b, u); return { good, bad }; }
+  const caps = u.caps.filter(c => c[1] !== T.KING).map(c => nm(c[0]));
+  if (caps.length) good.push("captures on " + join(caps) + (u.wall ? " with a shieldwall" : ""));
+  const opp = 1 - me, ow = T.winningMove(b, opp, R, twice);
+  if (ow >= 0) bad.push((me ? "lets the attackers " : "lets the king ") + winWords(R, T.howItEnds(b, ow, R, twice)) + " with " + mvName(ow));
+  const k1 = T.kingSquare(b), routes1 = T.openRoutes(b, k1, R).length, forks1 = routes1 ? [] : T.forkSquares(b, k1, R);
+  if (me === 1) {
+    if (ow < 0) {
+      if (routes1 >= 2) good.push("opens " + G.two + " at once, so they can only block one");
+      else if (routes1 === 1) good.push("threatens to escape next move");
+      else if (forks1.length) good.push("sets up a fork: next the king can go to " + nm(forks1[0]) + " and " + G.open);
+    }
+    const dist1 = T.kingDistance(b, k1, 6, R);
+    if (dist1 < dist0 && !routes1) good.push("brings the king closer to " + G.a);
+    if (T.kingKillSquares(b, k1, R).length && ow < 0) bad.push("leaves the king one attacker away from capture");
+  } else {
+    if (routes0 && !routes1) good.push("blocks the king's line to " + G.the);
+    else if (routes1 && ow < 0) bad.push("leaves the king a clear line to " + G.a);
+    if (forks0 && !forks1.length && !routes1) good.push("stops the king's fork");
+    else if (forks1.length && !forks0) bad.push(byEdge(R) ? "lets the king open two ways to the edge from " + nm(forks1[0]) : "lets the king fork two corners from " + nm(forks1[0]));
+    let adj1 = 0; for (const d of [-11, 11, -1, 1]) if (b[k1 + d] === T.ATT && Math.abs((k1 % 11) - ((k1 + d) % 11)) <= 1) adj1++;
+    if (adj1 > adj0) good.push("tightens the net around the king");
+    if (!byEdge(R) && GUARD_SET.has(to) && !GUARD_SET.has(from)) good.push("guards a corner");
+  }
+  const hangAll = T.hanging(b, me, R);
+  const hang1 = hangAll.filter(s => !hang0.has(s) || s === to);
+  if (hang1.length) bad.push("leaves your piece" + (hang1.length > 1 ? "s" : "") + " on " + join(hang1.map(nm)) + " open to capture");
+  const saved = [...hang0].filter(s => s !== from && !hangAll.includes(s) && b[s] !== T.EMPTY);
+  if (hang0.has(from) && !hangAll.includes(to)) saved.push(to);
+  if (saved.length && !caps.length) good.push("gets " + (saved.length > 1 ? "pieces" : "a piece") + " out of danger");
+  T.unplay(b, u);
+  return { good, bad };
+}
+function rate(best, mine) {
+  const W = T.WIN, loss = Math.max(0, best - mine);
+  if (best > W - 300 && mine <= W - 300) return { key: "blunder", label: "Missed win", loss };
+  if (mine < -W + 300 && best >= -W + 300) return { key: "blunder", label: "Blunder", loss };
+  if (loss <= 0.3) return { key: "best", label: "Best move", loss };
+  if (loss <= 1.5) return { key: "good", label: "Good", loss };
+  if (loss <= 4) return { key: "inacc", label: "Inaccuracy", loss };
+  return { key: "mistake", label: "Mistake", loss };
+}
+function reviewText(b, m, me, R, an, twice) {
+  const mine = m === an.move ? an.value : T.moveValue(b, m, me, R, -Infinity, twice);
+  const r = rate(an.value, mine);
+  const e = effects(b, m, me, R, twice);
+  let txt = "Your move " + mvName(m);
+  const parts = [];
+  if (e.good.length) parts.push(join(e.good));
+  if (e.bad.length) parts.push((e.good.length ? "but it " : "") + join(e.bad));
+  txt += parts.length ? " " + parts.join(", ") + "." : " is a quiet move.";
+  if (r.key !== "best" && an.move >= 0 && an.move !== m) {
+    const be = effects(b, an.move, me, R, twice);
+    txt += " Better was " + mvName(an.move) + (be.good.length ? ", which " + join(be.good) : ", which keeps a stronger position") + ".";
+  }
+  return { rating: r, text: txt, best: an.move, mine };
+}
+function radar(b, me, R, seen) {
+  const out = [], opp = 1 - me, k = T.kingSquare(b), G = goalWords(R), twice = seen.twice;
+  if (T.winningMove(b, me, R, twice) >= 0) out.push(["You have a winning move. Can you find it?", "win"]);
+  const ow = T.winningMove(b, opp, R, twice);
+  if (ow >= 0) {
+    const how = T.howItEnds(b, ow, R, twice), end = { captured: "Stop it now.", ring: "Break it now.", escaped: "Block it now.", fort: "Stop it now.", repetition: "Change something now." }[how];
+    out.push(["Danger: " + (me ? "the attackers" : "the king") + " can " + winWords(R, how) + " with " + mvName(ow) + ". " + end, "bad"]);
+  }
+  if (me === 0 && ow < 0) { const f = T.forkSquares(b, k, R); if (f.length) out.push(["Watch out: the king can " + (byEdge(R) ? "open two ways to the edge" : "fork two corners") + " by moving to " + join(f.slice(0, 3).map(nm)) + ".", "bad"]); }
+  if (me === 1 && ow < 0) { const f = T.forkSquares(b, k, R); if (f.length && !T.openRoutes(b, k, R).length) out.push(["Chance: moving the king to " + nm(f[0]) + " would open " + G.two + " at once.", "win"]); }
+  if (me === 1) {
+    const lose = T.legalMoves(b, me, R).filter(m => T.repeats(b, m, R, twice));
+    if (lose.length) out.push(["Repetition: " + join(lose.map(mvName)) + " would bring a position up for the third time, and the defenders would lose.", "bad"]);
+    else if (seen.count === 2) out.push(["This position has come up twice. The third time, the defenders lose.", "warn"]);
+  }
+  const h = T.hanging(b, me, R);
+  if (h.length) out.push([(h.length > 1 ? h.length + " of your pieces" : "One of your pieces") + " can be captured next move (" + join(h.map(nm)) + ", outlined in red).", "warn"]);
+  let caps = 0; for (const m of T.legalMoves(b, me, R)) { const u = T.play(b, m, R); if (u.caps.length) caps++; T.unplay(b, u); }
+  if (caps) out.push(["You have " + caps + " capturing move" + (caps > 1 ? "s" : "") + " available.", "ok"]);
+  return out;
+}
+
+/* ---------- characters ---------- */
+// Pieces are drawn from ART, the text drawings shared with the desktop game (characters.json).
+const PIECE = { [T.ATT]: "attacker", [T.DEF]: "defender", [T.KING]: "king" };
+const roster = side => Object.keys(ART.characters).filter(k => ART.characters[k].side === side);
+const validCast = c => Object.fromEntries(Object.entries(ART.defaults).map(([side, d]) => [side, roster(side).includes(c?.[side]) ? c[side] : d]));
+let cast = validCast(LS.get("viking.cast", null));
+const one = side => ART.characters[cast[side]].one, many = side => ART.characters[cast[side]].many;
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const counted = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+// A sprite as rows of colours, with its expression and, for a king, the gold rim: the same steps as sprite() in theme.py.
+function spriteRows(name, mood) {
+  const c = ART.characters[name], colour = ch => ch === "." ? null : ART.palette[ch];
+  const rows = (c ? c.sprite : ART.props[name]).map(r => [...r].map(colour));
+  const face = mood && c?.faces[mood];
+  if (face) face.rows.forEach((r, y) => [...r].forEach((ch, x) => { rows[face.top + y][face.left + x] = colour(ch); }));
+  if (!c?.outline) return rows;
+  const at = (y, x) => rows[y - 1]?.[x - 1] || null, rim = ART.palette[c.outline];
+  return Array.from({ length: rows.length + 2 }, (_, y) => Array.from({ length: rows[0].length + 2 }, (_, x) =>
+    at(y, x) || (at(y - 1, x) || at(y + 1, x) || at(y, x - 1) || at(y, x + 1) ? rim : null)));
+}
+// The id of a sprite centred on 0,0. It is drawn once, as one path per colour, and reused with <use>.
+const drawn = new Set();
+function art(name, mood) {
+  const id = "art-" + name + (mood ? "-" + mood : "");
+  if (!drawn.has(id)) {
+    drawn.add(id);
+    const rows = spriteRows(name, mood), paths = {}, x0 = -rows[0].length / 2, y0 = -rows.length / 2;
+    rows.forEach((row, y) => {
+      for (let x = 0, n; x < row.length; x += n) {
+        for (n = 1; x + n < row.length && row[x + n] === row[x];) n++;
+        if (row[x]) paths[row[x]] = (paths[row[x]] || "") + `M${x0 + x} ${y0 + y}h${n}v1h${-n}z`;
+      }
+    });
+    $("sprites").insertAdjacentHTML("beforeend", `<g id="${id}" shape-rendering="crispEdges">${Object.entries(paths).map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join("")}</g>`);
+  }
+  return id;
+}
+const icon = (name, mood, px) => `<svg class="ic" width="${px}" height="${px}" viewBox="-9 -9 18 18" aria-hidden="true"><use href="#${art(name, mood)}"/></svg>`;
+
+/* ---------- drawing ---------- */
+// The board is 240 units wide: a hedge of 10 around 11 squares of 20, as in the desktop game.
+const CS = 20, HEDGE = 10;
+const ctr = i => [HEDGE + (i % 11) * CS + CS / 2, HEDGE + ((i / 11) | 0) * CS + CS / 2];
+const reduceMotion = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+const animDur = m => { if (m == null || m < 0 || reduceMotion()) return 0; const f = (m / 121) | 0, t = m % 121; return Math.min(650, 180 + 65 * (Math.abs((f % 11) - (t % 11)) + Math.abs(((f / 11) | 0) - ((t / 11) | 0)))); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function pieceSvg(v, cx, cy, mood, lift = 0) {
+  const name = cast[PIECE[v]];
+  return `<use href="#${art("shadow")}" x="${cx}" y="${cy + 7}" opacity=".19"/><use class="face" data-name="${name}"${mood ? ` data-mood="${mood}"` : ""} href="#${art(name, mood)}" x="${cx}" y="${cy - lift}"/>`;
+}
+const boxSvg = (i, inset, attrs) => { const [x, y] = ctr(i), w = CS - 2 * inset; return `<rect x="${x - w / 2}" y="${y - w / 2}" width="${w}" height="${w}" shape-rendering="crispEdges" ${attrs}/>`; };
+const dashedSvg = (i, colour) => boxSvg(i, .5, `fill="none" stroke="${colour}" stroke-dasharray="2 2"`);
+// The last move: both squares lit and a trail between them
+function lastSvg(b, m) {
+  const from = (m / 121) | 0, to = m % 121, [x1, y1] = ctr(from), [x2, y2] = ctr(to), col = b[to] === T.ATT ? "#4f2e13" : "#1e6a3a";
+  return boxSvg(from, 0, `fill="#f8df8c" opacity=".5"`) + boxSvg(to, 0, `fill="#f8df8c" opacity=".85"`) + dashedSvg(to, "#e9ae1c") +
+    boxSvg(from, 7, `fill="none" stroke="${col}" opacity=".5"`) + `<line class="trail" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2" opacity=".38"/>`;
+}
+const ghostSvg = caps => caps.map(([i, v]) => { const [cx, cy] = ctr(i); return `<g class="ghost" style="transform-box:fill-box;transform-origin:center">${pieceSvg(v, cx, cy, "dizzy")}</g>`; }).join("");
+function arrowSvg(m, colour) {
+  const [x1, y1] = ctr((m / 121) | 0), [x2, y2] = ctr(m % 121), len = Math.hypot(x2 - x1, y2 - y1);
+  return `<path transform="translate(${x1} ${y1}) rotate(${Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI})" d="M0 -1.5H${len - 7}V-5L${len + 1} 0L${len - 7} 5V1.5H0z" fill="${colour}" stroke="#1f3d2c"/>`;
+}
+// b: board to show; opt.anim {m, caps} slides that move in and fades its captures; opt.last: move to trail
+function drawBoard(b = board, opt = {}) {
+  const g = S.game, R = g.rules, svg = $("board");
+  const live = b === board && !S.previewing;
+  const me = g.humanPlayer, turn = turnOf(g);
+  const last = opt.last != null ? opt.last : g.moves.length ? g.moves[g.moves.length - 1].a : -1;
+  const dests = new Set();
+  if (live && S.sel >= 0) for (const m of T.legalMoves(b, me, R)) if (((m / 121) | 0) === S.sel) dests.add(m % 121);
+  const showT = live && S.threats && !g.result && turn === me && !S.busy;
+  const hang = showT ? new Set(T.hanging(b, me, R)) : new Set();
+  const k = T.kingSquare(b);
+  let h = "";
+  if (last >= 0) h += lastSvg(b, last);
+  if (showT && k >= 0) {
+    const [kx, ky] = ctr(k), routes = T.openRoutes(b, k, R);
+    for (const c of routes) { const [x, y] = ctr(c); h += `<line x1="${kx}" y1="${ky}" x2="${x}" y2="${y}" stroke="#dc9a1a" stroke-width="3" stroke-dasharray="3 3" shape-rendering="crispEdges"/>`; }
+    for (const f of routes.length ? [] : T.forkSquares(b, k, R)) { const [x, y] = ctr(f); h += `<path d="M${x} ${y - 6}l6 6l-6 6l-6 -6z" fill="#f8df8c" stroke="#b8691a" stroke-width="1.5"/>`; }
+  }
+  const glad = opt.anim?.caps.length ? opt.anim.m % 121 : live && S.glad ? S.glad.i : -1;
+  for (let i = 0; i < 121; i++) {
+    const v = b[i]; if (!v) continue;
+    const [cx, cy] = ctr(i), sel = live && i === S.sel;
+    const won = live && g.result && g.result.winner === T.sideOf(v);
+    if (sel) h += boxSvg(i, 0, `fill="#b9f5cf" opacity=".92"`) + dashedSvg(i, "#1e6a3a");
+    h += `<g data-sq="${i}">${pieceSvg(v, cx, cy, sel || won || i === glad ? "happy" : null, sel ? 2 : 0)}</g>`;
+    if (hang.has(i)) h += dashedSvg(i, "#c4412f");
+  }
+  const anim = opt.anim && animDur(opt.anim.m) ? opt.anim : null;
+  if (anim) h += ghostSvg(anim.caps);
+  const twice = dests.size && me === 1 ? past(g).twice : null;
+  for (const d of dests) { // a square where the move would lose by repetition is crossed out
+    const [x, y] = ctr(d), lost = twice && T.repeats(b, S.sel * 121 + d, R, twice);
+    h += lost ? `<path d="M${x - 3} ${y - 3}l6 6m0 -6l-6 6" stroke="#c4412f" stroke-width="2" shape-rendering="crispEdges"/>` : `<use href="#${art("sprout")}" x="${x}" y="${y}"/>`;
+  }
+  if (live && S.hint != null && S.hint >= 0) h += arrowSvg(S.hint, "#e9ae1c");
+  svg.innerHTML = h;
+  $("boardWrap").classList.toggle("preview", !!S.previewing);
+  if (anim) runAnim(anim);
+}
+function runAnim(a, svg = $("board")) {
+  const dur = animDur(a.m);
+  const f = (a.m / 121) | 0, t = a.m % 121;
+  const el = svg.querySelector(`[data-sq="${t}"]`);
+  const [fx, fy] = ctr(f), [tx, ty] = ctr(t);
+  try {
+    if (el) el.animate([{ transform: `translate(${fx - tx}px,${fy - ty}px)` }, { transform: "translate(0px,0px)" }], { duration: dur, easing: "cubic-bezier(.3,.7,.3,1)" });
+    const tr = svg.querySelector(".trail");
+    if (tr) { const len = Math.hypot(tx - fx, ty - fy); tr.style.strokeDasharray = len; tr.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dur, easing: "cubic-bezier(.3,.7,.3,1)" }); }
+    for (const gh of svg.querySelectorAll(".ghost")) gh.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.3)" }], { duration: 320, delay: Math.max(0, dur - 60), fill: "forwards" });
+  } catch { for (const gh of svg.querySelectorAll(".ghost")) gh.remove(); }
+}
+// Pieces blink now and then: one or two at a time, by pointing their <use> at the drawing with closed eyes.
+const setFace = (el, mood) => el?.setAttribute("href", "#" + art(el.dataset.name, mood));
+setInterval(() => {
+  if (document.hidden || S.view === "games" || S.previewing || reduceMotion() || document.querySelector("dialog[open]")) return;
+  const awake = [...$("v-" + S.view).querySelectorAll(":is(#board,.mini .pieces) .face:not([data-mood])")].filter(el => el.getClientRects().length);
+  for (let n = 0; n < 2 && awake.length; n++) {
+    const el = awake[(Math.random() * awake.length) | 0];
+    setFace(el, "blink");
+    setTimeout(() => setFace(el, null), 150);
+  }
+}, 1100);
+// The piece that made a capture looks pleased for a moment.
+function cheer(i) {
+  const glad = S.glad = { i };
+  setTimeout(() => {
+    if (S.glad !== glad) return;
+    S.glad = null;
+    const el = S.previewing || S.game.result || S.sel === i ? null : $("board").querySelector(`[data-sq="${i}"] .face`);
+    if (el) { delete el.dataset.mood; setFace(el, null); }
+  }, 1900);
+}
+function lastAnim() {
+  const g = S.game; if (!g.moves.length) return null;
+  const b = T.startBoard();
+  for (let i = 0; i < g.moves.length - 1; i++) T.play(b, g.moves[i].a, g.rules);
+  const u = T.play(b, g.moves[g.moves.length - 1].a, g.rules);
+  return { m: u.m, caps: u.caps };
+}
+// Show a line of moves from position `base` on the board, then return to the game.
+async function playLine(base, moves, label) {
+  if (S.previewing || S.busy) return;
+  const g = S.game, b = base.slice();
+  S.previewing = true; S.cancelPreview = false;
+  $("turn").textContent = label;
+  for (const m of moves) {
+    if (S.cancelPreview) break;
+    const u = T.play(b, m, g.rules);
+    drawBoard(b, { anim: { m, caps: u.caps }, last: m });
+    await sleep(Math.max(animDur(m), 250) + 750);
+  }
+  if (!S.cancelPreview) await sleep(700);
+  S.previewing = false;
+  render();
+}
+
+/* ---------- explainer ---------- */
+const fmtV = v => v >= T.WIN - 300 ? "a forced win" : v <= -T.WIN + 300 ? "a forced loss" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1);
+const threatText = (t, me, R, how) => how === "escaped" ? "the king's escape " + mvName(t) : (me ? "the attackers' " : "the king's side playing ") + mvName(t) + ", which would " + winWords(R, how);
+// kind: "hint" (best vs next best), "review" (best vs your move), "right" (your move was best, vs next best)
+function buildExplain(base, me, R, best, mine, twice) {
+  const b = base.slice(), opp = 1 - me, sign = me === 0 ? 1 : -1;
+  const ranked = T.rankMoves(b, me, R, twice);
+  if (!ranked.length) return null;
+  if (best == null || !ranked.some(x => x.m === best)) best = ranked[0].m;
+  const vOf = m => ranked.find(x => x.m === m)?.v;
+  let kind = mine == null ? "hint" : mine === best || vOf(mine) >= vOf(best) - 0.3 ? "right" : "review";
+  if (kind === "right") best = mine;
+  const alt = kind === "review" ? mine : ranked.find(x => x.m !== best)?.m;
+  const describe = m => {
+    const ln = T.line(b, m, me, R, twice), e = effects(b, m, me, R, twice);
+    let replyGood = [];
+    if (ln.reply >= 0) { const u = T.play(b, m, R); replyGood = effects(b, ln.reply, opp, R, twice).good; T.unplay(b, u); }
+    return { m, v: vOf(m), ln, e, replyGood };
+  };
+  const B = describe(best), A = alt != null ? describe(alt) : null;
+  const pts = [];
+  if (B.e.good.length) pts.push("It " + join(B.e.good) + ".");
+  const threat = T.winningMove(b, opp, R, twice);
+  if (threat >= 0 && B.v > -T.WIN + 300) pts.push("It stops " + threatText(threat, me, R, T.howItEnds(b, threat, R, twice)) + ".");
+  if (B.ln.ending) { if (B.v < T.WIN) pts.push("Then " + B.ln.ending + "."); } // a move that wins at once has said so already
+  else if (B.ln.reply >= 0) pts.push("Their strongest answer is " + mvName(B.ln.reply) + (B.replyGood.length ? ", which " + join(B.replyGood) : "") + (B.ln.after?.terminal ? ", and after that " + B.ln.after.terminal : "") + ".");
+  if (B.e.bad.length && B.v > -T.WIN + 300) pts.push("The downside: it " + join(B.e.bad) + ", but every other move does worse.");
+  let compare = "", rows = [];
+  if (A) {
+    compare = (kind === "review" ? "Your move " : "The next best move, ") + mvName(A.m) + (kind === "review" ? "" : ",") +
+      (A.ln.ending ? " allows this: " + A.ln.ending : A.ln.reply >= 0 ? " would be met by " + mvName(A.ln.reply) + (A.replyGood.length ? ", which " + join(A.replyGood) : "") + (A.ln.after?.terminal ? ", and then " + A.ln.after.terminal : "") : "") + ".";
+    const fb = B.ln.after, fa = A.ln.after;
+    if (fb && fa && !fb.terminal && !fa.terminal) {
+      rows = fb.terms.map((t, i) => ({ label: t.label, nb: t.n, na: fa.terms[i].n, dv: sign * (t.v - fa.terms[i].v) }))
+        .filter(r => Math.abs(r.dv) >= 0.05).sort((x, y) => Math.abs(y.dv) - Math.abs(x.dv));
+    }
+  }
+  const title = kind === "hint" ? "Why " + mvName(best) + "?" : kind === "right" ? "Why " + mvName(best) + " was right" : "Why " + mvName(best) + " was better";
+  const summary = "The coach tried all " + ranked.length + " of your moves and every reply to each, then scored the position after the reply that is worst for you. " +
+    "Scores are points for you, higher is better. " + mvName(best) + " scores " + fmtV(B.v) + (A ? "; " + (kind === "review" ? "yours, " : "the next best, ") + mvName(A.m) + ", scores " + fmtV(A.v) : "") + "." +
+    (A && Math.abs(A.v - B.v) < 0.05 ? " They come out level, so either is fine." : "");
+  return {
+    kind, title, summary, pts, compare, rows, base: base.slice(),
+    bestLine: [best, B.ln.reply].filter(x => x >= 0), altLine: A ? [A.m, A.ln.reply].filter(x => x >= 0) : null,
+    best, alt: A ? A.m : null, top: ranked.slice(0, 3).map(x => mvName(x.m) + " " + fmtV(x.v)),
+  };
+}
+function renderExplain() {
+  const x = S.explain, el = $("explain");
+  if (!x) { el.innerHTML = ""; return; }
+  if (x.pending) { el.innerHTML = `<div class="why"><p class="muted">Working out why…</p></div>`; return; }
+  const max = Math.max(1, ...x.rows.map(r => Math.abs(r.dv)));
+  el.innerHTML = `<details class="why" open><summary>${esc(x.title)}</summary>
+    <p>${esc(x.summary)}</p>
+    <ul>${x.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    ${x.compare ? `<p>${esc(x.compare)}</p>` : ""}
+    ${x.rows.length ? `<p class="muted">What makes the difference, after each line's strongest reply (${esc(mvName(x.best))} vs ${esc(mvName(x.alt))}, points for you):</p>
+      <div class="terms">${x.rows.map(r => `<div class="term"><span>${esc(r.label)}</span><span class="nn">${r.nb} vs ${r.na}</span><i style="width:${Math.round(100 * Math.abs(r.dv) / max)}%;background:${r.dv > 0 ? "var(--ok)" : "var(--bad)"}"></i><em>${r.dv > 0 ? "+" : "−"}${Math.abs(r.dv).toFixed(1)}</em></div>`).join("")}</div>` : ""}
+    <div class="linebtns"><button class="btn" data-line="best">Show ${esc(mvName(x.best))} line</button>${x.altLine ? `<button class="btn" data-line="alt">Show ${esc(mvName(x.alt))} line</button>` : ""}</div>
+    <p class="muted">Top moves: ${esc(x.top.join(" · "))}</p></details>`;
+}
+$("explain").addEventListener("click", e => {
+  const bt = e.target.closest("[data-line]"), x = S.explain;
+  if (!bt || !x || x.pending) return;
+  const ln = bt.dataset.line === "best" ? x.bestLine : x.altLine;
+  playLine(x.base, ln, "Showing " + ln.map(mvName).join(", then "));
+});
+function explainLater(base, me, R, best, mine, twice, delay) {
+  const token = {};
+  S.explain = { pending: true, token };
+  renderExplain();
+  setTimeout(() => {
+    if (S.explain?.token !== token) return;
+    const x = buildExplain(base, me, R, best, mine, twice);
+    if (S.explain?.token !== token) return;
+    S.explain = x; renderExplain();
+  }, delay);
+}
+
+function showTurn() {
+  const g = S.game, me = g.humanPlayer;
+  $("turn").textContent = g.result ? "Game over" : S.failed ? "Loading failed: tap to retry" : S.busy ? S.loading ? "Fetching the network…" : "The " + WHO[1 - me] + " are thinking…"
+    : turnOf(g) === me ? "Your move" : "Opponent's move";
+}
+function render(anim) {
+  const g = S.game, me = g.humanPlayer, turn = turnOf(g);
+  drawBoard(board, { anim });
+  $("who").textContent = "You: " + SIDE[me] + " · " + opponentName(g.opponent) + " · " + RULE_NAME[presetOf(g.rules)];
+  const lost = T.counts(board).map((n, side) => [24, 12][side] - n);
+  $("tray").innerHTML = lost.map((n, side) => n ? `<span role="img" aria-label="${n} ${esc(n > 1 ? many(PIECE[side + 1]) : one(PIECE[side + 1]))} captured">${icon(cast[PIECE[side + 1]], "dizzy", 27)}${n}</span>` : "").join("");
+  showTurn();
+  $("hintBtn").disabled = !!g.result || turn !== me || S.busy;
+  $("undoBtn").disabled = S.busy || !g.moves.some(m => m.by === "human");
+  $("replayBtn").disabled = !g.moves.length || S.busy;
+  $("threatBtn").setAttribute("aria-pressed", String(S.threats));
+  $("theirMove").innerHTML = S.theirMove ? `<b>Their move:</b> ${esc(S.theirMove)}` : "";
+  const rv = S.review;
+  $("review").innerHTML = rv ? `<span class="rating r-${rv.rating.key}">${esc(rv.rating.label)}</span>${esc(rv.text)}` : "Make a move and the coach will rate it against the heuristic player's choice.";
+  $("review").className = rv ? "" : "muted";
+  renderExplain();
+  const items = !g.result && turn === me && !S.busy ? radar(board, me, g.rules, past(g)) : [];
+  $("radar").innerHTML = items.map(([t]) => `<li>${esc(t)}</li>`).join("");
+  const end = $("endCard");
+  if (g.result) {
+    const won = g.result.winner === me, draw = g.result.winner == null;
+    const why = { king_captured: "The king was captured.", king_escaped: "The king reached " + goalWords(g.rules).a + ".", encircled: "The attackers closed a ring around the king and every defender.", edge_fort: "The king is safe for good in a fort on the edge.", repetition: "The position came up for the third time, which loses for the defenders.", move_cap: "The 500-move limit was reached.", no_legal_moves: "One side had no legal move.", abandoned: "The game was abandoned." }[g.result.reason] || "";
+    const hm = g.moves.filter(m => m.by === "human" && m.rating);
+    const acc = hm.length ? Math.round(100 * hm.filter(m => m.rating === "best" || m.rating === "good").length / hm.length) : 0;
+    end.hidden = false;
+    const [left, right] = draw ? ["", ""] : (g.result.winner ? [cast.defender, cast.king] : [cast.attacker, cast.attacker]).map(name => icon(name, "happy", 45));
+    end.innerHTML = `<h3>${left}<span>${draw ? "Draw" : won ? "You won!" : "You lost"}</span>${right}</h3><p>${esc(why)} ${counted(hm.length, "move")} by you, ${acc}% rated best or good, ${counted(hm.filter(m => m.rating === "blunder").length, "blunder")}. The game is saved for training.</p>`;
+  } else end.hidden = true;
+  $("moveList").innerHTML = g.moves.map((m, i) => `<span>${i % 2 ? "" : (i / 2 + 1) + "."} ${esc(mvName(m.a))}${m.rating ? " " + ({ best: "✓", good: "", inacc: "?!", mistake: "?", blunder: "??" }[m.rating]) : ""}</span>`).join("") || "<span class='muted'>No moves yet.</span>";
+  renderGames();
+}
+
+/* ---------- play flow ---------- */
+// The coach's own move and value in the current position
+const analyse = g => ({ ply: g.moves.length, ...T.choose(board, g.humanPlayer, g.rules, { depth: 2, epsilon: 0, twice: past(g).twice }) });
+function startAnalysis() {
+  const g = S.game;
+  analysis = null;
+  if (g.result || turnOf(g) !== g.humanPlayer) return;
+  const ply = g.moves.length;
+  setTimeout(() => { if (S.game === g && g.moves.length === ply) analysis = analyse(g); }, 700);
+}
+function commit(mv) {
+  const g = S.game;
+  const u = T.play(board, mv.a, g.rules);
+  g.moves.push(mv);
+  g.updatedAt = Date.now();
+  const res = outcome(g, board, u);
+  if (res) { g.result = { ...res, plies: g.moves.length }; g.endedAt = Date.now(); }
+  if (u.caps.length) cheer(mv.a % 121);
+  return { m: mv.a, caps: u.caps };
+}
+function humanMove(m) {
+  const g = S.game, me = g.humanPlayer;
+  const an = analysis && analysis.ply === g.moves.length ? analysis : analyse(g), { twice } = past(g);
+  const base = board.slice();
+  const rv = reviewText(board, m, me, g.rules, an, twice);
+  S.review = rv; S.theirMove = null;
+  const anim = commit({ p: me, a: m, by: "human", t: Date.now() - g.startedAt, best: rv.best, value: round(rv.mine), bestValue: round(an.value), loss: round(rv.rating.loss), rating: rv.rating.key, hint: S.hint != null });
+  S.sel = -1; S.hint = null;
+  explainLater(base, me, g.rules, an.move, m, twice, animDur(m) + 40);
+  afterMove(anim);
+}
+const round = x => Number.isFinite(x) ? Math.round(x * 100) / 100 : null;
+function afterMove(anim) {
+  const g = S.game;
+  persist();
+  if (!g.result && turnOf(g) !== g.humanPlayer) {
+    const pause = animDur(anim?.m) + 480;
+    S.busy = true; render(anim);
+    if (isNet(g.opponent)) aiMove(sleep(pause)); else setTimeout(aiMove, pause);
+  } else { S.busy = false; render(anim); startAnalysis(); }
+}
+// Fetches the network that this game is against. Says so on the page if that takes a moment.
+let networks = null;
+async function loadNet(g) {
+  const version = VERSIONS.find(v => v.id === g.opponent.name);
+  if (!version) throw new Error("There is no version " + g.opponent.name);
+  networks ||= self.TaflNet.player();
+  if (networks.loaded(version.id)) return version;
+  const tell = loading => { if (S.game !== g) return; S.loading = loading; if (!S.previewing) showTurn(); };
+  tell(true);
+  try { await networks.load(version); } finally { tell(false); }
+  return version;
+}
+// The network's move, or null if there is none to play: the game has moved on, or the network could not be loaded.
+async function netMove(g, side, twice, ready) {
+  const ply = g.moves.length, current = () => S.game === g && g.moves.length === ply && !g.result;
+  try {
+    const version = await loadNet(g);
+    if (!current()) return null;
+    const noise = g.moves.filter(m => m.by === "ai").length < OPENING ? 1 : 0;
+    const r = await networks.think(version, { board, side, rules: g.rules, simulations: g.opponent.search.simulations, noise, twice });
+    await ready;
+    return current() ? r : null;
+  } catch (e) {
+    console.warn(e);
+    if (current()) { S.failed = true; S.busy = false; render(); }
+    return null;
+  }
+}
+async function aiMove(ready) {
+  const g = S.game, side = turnOf(g);
+  if (g.result || side === g.humanPlayer) { S.busy = false; render(); return; }
+  const { twice } = past(g);
+  let r;
+  if (isNet(g.opponent)) {
+    r = await netMove(g, side, twice, ready);
+    if (!r) return;
+  } else {
+    const lv = LEVELS[g.opponent.level];
+    r = T.choose(board, side, g.rules, { depth: lv.depth, epsilon: lv.epsilon, twice });
+  }
+  const e = effects(board, r.move, side, g.rules, twice);
+  S.theirMove = mvName(r.move) + (e.good.length ? ", which " + join(e.good) : "") + ".";
+  const anim = commit({ p: side, a: r.move, by: "ai", t: Date.now() - g.startedAt, random: !!r.random });
+  S.busy = false;
+  afterMove(anim);
+}
+function tap(i) {
+  const g = S.game;
+  if (S.previewing) { S.cancelPreview = true; return; }
+  if (S.failed) { S.failed = false; S.busy = true; render(); aiMove(); return; }
+  if (g.result || S.busy || turnOf(g) !== g.humanPlayer) return;
+  if (S.sel >= 0) {
+    const m = S.sel * 121 + i;
+    if (T.legalMoves(board, g.humanPlayer, g.rules).includes(m)) { humanMove(m); return; }
+  }
+  const v = board[i];
+  S.sel = v && T.sideOf(v) === g.humanPlayer && S.sel !== i ? i : -1;
+  drawBoard();
+}
+$("board").addEventListener("click", e => {
+  const svg = $("board"), r = svg.getBoundingClientRect(), size = 2 * HEDGE + 11 * CS;
+  const c = Math.floor(((e.clientX - r.left) / r.width * size - HEDGE) / CS), w = Math.floor(((e.clientY - r.top) / r.height * size - HEDGE) / CS);
+  if (c >= 0 && c < 11 && w >= 0 && w < 11) tap(w * 11 + c);
+});
+$("hintBtn").onclick = () => {
+  const g = S.game;
+  if (S.previewing) return;
+  const an = analysis && analysis.ply === g.moves.length ? analysis : (analysis = analyse(g));
+  if (an.move < 0) return;
+  if (S.hint == null) g.hintsUsed++;
+  S.hint = an.move; S.sel = -1;
+  S.review = { rating: { key: "best", label: "Hint" }, text: "The heuristic player would play " + mvName(an.move) + ". The arrow shows it; the reasons are below." };
+  explainLater(board, g.humanPlayer, g.rules, an.move, null, past(g).twice, 30);
+  render();
+};
+$("undoBtn").onclick = () => {
+  const g = S.game;
+  if (S.previewing) return;
+  let i = g.moves.length - 1;
+  while (i >= 0 && g.moves[i].by !== "human") i--;
+  if (i < 0) return;
+  const undone = g.moves.splice(i);
+  g.takebacks.push({ atPly: i, undone: undone.map(m => m.a), t: Date.now() - g.startedAt });
+  g.result = null; g.endedAt = null; g.updatedAt = Date.now();
+  board = replay(g); S.sel = -1; S.hint = null; S.review = null; S.explain = null; S.theirMove = null; S.glad = null; S.failed = false;
+  persist(); render(); startAnalysis();
+};
+$("threatBtn").onclick = () => { S.threats = !S.threats; render(); };
+$("replayBtn").onclick = () => { if (!S.previewing && !S.busy) drawBoard(board, { anim: lastAnim() }); };
+
+/* new game dialog */
+function seg(id, cb) {
+  const el = $(id);
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const x of el.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+    cb(b.dataset.v);
+  });
+}
+seg("sideSeg", v => pendingSide = +v);
+seg("lvlSeg", v => pendingLevel = v);
+seg("kindSeg", v => { pendingKind = v; showOpponent(); });
+seg("netSeg", v => { pendingNet = v; showOpponent(); });
+seg("lookSeg", v => { pendingLook = +v; showOpponent(); });
+$("netSeg").innerHTML = VERSIONS.map(v => `<button type="button" data-v="${esc(v.id)}">${v.round ? "Round " + v.round : "The start"}</button>`).join("");
+$("kindSeg").hidden = !VERSIONS.length;
+function showOpponent() {
+  const net = pendingKind === "self-play", v = VERSIONS.find(x => x.id === pendingNet);
+  for (const [id, value] of [["kindSeg", pendingKind], ["lvlSeg", pendingLevel], ["netSeg", pendingNet], ["lookSeg", String(pendingLook)]])
+    for (const x of $(id).children) x.setAttribute("aria-pressed", String(x.dataset.v === value));
+  $("levelBox").hidden = net; $("netBox").hidden = !net;
+  $("netNote").textContent = !v ? "" : v.round ? `Self-play, round ${v.round} (run ${v.run})${v === VERSIONS.at(-1) ? ", the newest here" : ""}. It began as a copy of the hand-written player, then learned by playing against itself.`
+    : "Before self-play: it copied the hand-written player.";
+  $("lookNote").textContent = LOOK_AHEAD[pendingLook];
+}
+const RULE_FIELDS = { rEscape: "escape", rKing: "kingCapture", rEdge: "edgeHostile", rCorners: "cornersHostile", rThrone: "thronePassable", rArmed: "kingArmed", rRing: "encirclement", rWall: "shieldwall", rFort: "edgeFort", rRep: "repetition", rGuard: "guardFalls" };
+$("ruleSeg").innerHTML = RULE_SETS.map(([key, name, text]) => `<button type="button" data-v="${key}"><b>${esc(name)}</b>${esc(text)}</button>`).join("");
+function showPending() {
+  for (const b of $("ruleSeg").children) b.setAttribute("aria-pressed", String(b.dataset.v === pendingRules.preset));
+  for (const [id, key] of Object.entries(RULE_FIELDS)) $(id).value = typeof pendingRules[key] === "boolean" ? (pendingRules[key] ? "yes" : "no") : pendingRules[key];
+  $("customNote").textContent = pendingRules.preset === "custom" ? " (in use)" : "";
+  $("rCorners").disabled = $("rFort").disabled = byEdge(pendingRules); // these only mean something when the corners are the goal
+}
+$("ruleSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pendingRules = T.PRESETS[b.dataset.v]; showPending(); } });
+$("customRules").addEventListener("change", () => {
+  const R = { ...pendingRules };
+  for (const [id, key] of Object.entries(RULE_FIELDS)) { const v = $(id).value; R[key] = v === "yes" ? true : v === "no" ? false : v; }
+  pendingRules = { ...R, preset: presetOf(R) };
+  showPending();
+});
+$("newBtn").onclick = () => {
+  showPending(); showOpponent();
+  try { $("newDlg").showModal(); } catch { $("newDlg").setAttribute("open", ""); }
+};
+$("cancelNew").onclick = e => { e.preventDefault(); $("newDlg").close(); };
+$("newForm").addEventListener("submit", e => e.preventDefault());
+$("startNew").onclick = () => {
+  const old = S.game;
+  if (old && !old.result && old.moves.some(m => m.by === "human")) {
+    old.result = { winner: null, reason: "abandoned", plies: old.moves.length }; old.endedAt = Date.now(); persist(old);
+  }
+  const rules = { ...pendingRules };
+  LS.set("viking.prefs", { side: pendingSide, level: pendingLevel, opponent: pendingKind, net: pendingNet, lookAhead: pendingLook, rules });
+  begin(newRecord(pendingSide, pendingOpponent(), rules));
+  $("newDlg").close();
+};
+function begin(g) {
+  S.game = g; S.sel = -1; S.hint = null; S.review = null; S.explain = null; S.theirMove = null; S.busy = false; S.previewing = false; S.glad = null; S.loading = S.failed = false;
+  board = replay(g);
+  LS.set("viking.current", g);
+  networks?.stop(); // whatever it was thinking about is over
+  renderRules();
+  afterMove();
+  if (isNet(g.opponent) && !g.result && !S.busy) loadNet(g).catch(() => {}); // ready for its first move; if this fails, that move tries again
+}
+
+/* choosing the characters */
+const PICK = [["attacker", "Attackers"], ["defender", "Defenders"], ["king", "King"]];
+$("castRows").innerHTML = PICK.map(([side, label]) => `<h3>${label}<b data-chosen="${side}"></b></h3><div role="group" aria-label="${label}">` +
+  roster(side).map(name => `<button type="button" data-side="${side}" data-name="${name}">${icon(name, null, 45)}<span>${esc(ART.characters[name].name)}</span></button>`).join("") + "</div>").join("");
+function applyCast() {
+  for (const b of $("castRows").querySelectorAll("button")) {
+    const chosen = cast[b.dataset.side] === b.dataset.name;
+    b.setAttribute("aria-pressed", String(chosen));
+    b.querySelector("use").setAttribute("href", "#" + art(b.dataset.name, chosen ? "happy" : null));
+  }
+  for (const el of document.querySelectorAll("[data-chosen]")) el.textContent = ART.characters[cast[el.dataset.chosen]].name;
+  if (S.game) renderRules();
+  $("castBtn").innerHTML = `<span>${PICK.map(([side]) => icon(cast[side], null, 30)).join("")}</span>Characters`;
+  $("castBtn").setAttribute("aria-label", `Characters: ${many("attacker")}, ${many("defender")} and the ${one("king")} king. Change them`);
+  $("castNames").textContent = cap(`${many("attacker")}, ${many("defender")}, ${one("king")}`);
+  $("icDef").innerHTML = icon(cast.defender, null, 27); $("icAtt").innerHTML = icon(cast.attacker, null, 27);
+  $("board").setAttribute("aria-label", `Game board: the ${many("attacker")} attack, the ${many("defender")} defend the ${one("king")} king`);
+  if (S.game && !S.previewing) render();
+  if (S.game && mg) { if (mg.timed) drawPuzzle(); else if (mg.stage !== "over") resetPuzzle(); }
+  if (S.game && S.view === "learn") renderLearn();
+}
+function setCast(c) { cast = validCast(c); LS.set("viking.cast", cast); applyCast(); }
+$("castRows").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setCast({ ...cast, [b.dataset.side]: b.dataset.name }); });
+$("castRandom").onclick = () => {
+  const before = JSON.stringify(cast); let next;
+  do next = Object.fromEntries(PICK.map(([side]) => { const r = roster(side); return [side, r[(Math.random() * r.length) | 0]]; })); while (JSON.stringify(next) === before);
+  setCast(next);
+};
+$("castBtn").onclick = $("castBtn2").onclick = () => { try { $("castDlg").showModal(); } catch { $("castDlg").setAttribute("open", ""); } };
+$("castDone").onclick = () => $("castDlg").close();
+$("castDlg").addEventListener("click", e => { if (e.target === $("castDlg")) $("castDlg").close(); });
+
+/* ---------- small boards: a window on the same garden ---------- */
+const COORDS = Array.from({ length: 11 }, (_, i) => {
+  const along = HEDGE + i * CS + CS / 2;
+  return [[along, 5, LETTERS[i]], [along, 235, LETTERS[i]], [5, along, 11 - i], [235, along, 11 - i]].map(([x, y, t]) => `<text x="${x}" y="${y + 3}">${t}</text>`).join("");
+}).join("");
+const L = self.TaflLearn;
+const castNames = () => ({ att: [one("attacker"), many("attacker")], def: [one("defender"), many("defender")] });
+const say = t => L.say(t, castNames());
+// The board in words, for screen readers
+function boardWords(b, view) {
+  const on = v => [...b.keys()].filter(i => b[i] === v && L.inView(i, view)).map(nm);
+  return [[T.ATT, many("attacker")], [T.DEF, many("defender")], [T.KING, "king"]].map(([v, name]) => on(v).length ? cap(name) + " on " + join(on(v)) : "").filter(Boolean).join(". ") + ".";
+}
+/**
+ * A small board in `host`, showing `view` = [row, column, rows, columns] and half a square more on each side.
+ * With onPick(square) its squares are buttons: one tab stop, and the arrow keys move between them.
+ * draw(b, o): o.view, o.R, o.last, o.anim, o.sel, o.dests, o.happy (a side, or a square), o.red and o.gold (squares to
+ * point at), o.ways (squares to draw the king's lines to), o.arrows ([move, colour] pairs).
+ */
+function miniBoard(host, onPick) {
+  host.classList.add("mini");
+  host.innerHTML = `<div class="lawn"></div><svg class="coords" aria-hidden="true">${COORDS}</svg><svg class="pieces" role="img"></svg>` + (onPick ? `<div class="cells" role="group" aria-label="Board. Use the arrow keys to move between squares."></div>` : "");
+  const [lawn, coords, svg, cells] = host.children;
+  let squares = [], key = "", at = -1;
+  const M = {};
+  const rove = i => { at = i; for (const c of cells.children) c.tabIndex = +c.dataset.i === i ? 0 : -1; };
+  M.draw = (b, o) => {
+    const v = o.view, w = (v[3] + 1) * CS, h = (v[2] + 1) * CS, x = v[1] * CS, y = v[0] * CS, pc = (n, d) => (d ? 100 * n / d : 0) + "%";
+    host.style.aspectRatio = w + "/" + h;
+    for (const s of [coords, svg]) s.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+    lawn.style.background = `url("${BOARDS[byEdge(o.R) ? "edge" : "corner"]}") ${pc(x, 240 - w)} ${pc(y, 240 - h)}/${pc(240, w)} ${pc(240, h)} no-repeat`;
+    lawn.classList.toggle("edge", byEdge(o.R));
+    const k = T.kingSquare(b), dests = new Set((o.dests || []).filter(i => L.inView(i, v)));
+    let out = o.last != null ? lastSvg(b, o.last) : "";
+    if (o.ways && k >= 0) for (const c of o.ways) { const [x1, y1] = ctr(k), [x2, y2] = ctr(c); out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#dc9a1a" stroke-width="3" stroke-dasharray="3 3" shape-rendering="crispEdges"/>`; }
+    for (let i = 0; i < 121; i++) {
+      if (!b[i]) continue;
+      const [cx, cy] = ctr(i), sel = i === o.sel, glad = sel || i === o.happy || (o.won != null && T.sideOf(b[i]) === o.won);
+      if (sel) out += boxSvg(i, 0, `fill="#b9f5cf" opacity=".92"`) + dashedSvg(i, "#1e6a3a");
+      out += `<g data-sq="${i}">${pieceSvg(b[i], cx, cy, glad ? "happy" : null, sel ? 2 : 0)}</g>`;
+    }
+    for (const [list, colour] of [[o.red, "#c4412f"], [o.gold, "#e9ae1c"]]) for (const i of list || []) out += boxSvg(i, 1, `fill="none" stroke="${colour}" stroke-width="2"`);
+    const anim = o.anim && animDur(o.anim.m) ? o.anim : null;
+    if (anim) out += ghostSvg(anim.caps);
+    for (const d of dests) { const [cx, cy] = ctr(d); out += `<use href="#${art("sprout")}" x="${cx}" y="${cy}"/>`; }
+    for (const [m, colour] of o.arrows || []) out += arrowSvg(m, colour);
+    svg.innerHTML = out;
+    svg.setAttribute("aria-label", boardWords(b, v));
+    if (anim) runAnim(anim, svg);
+    if (!onPick) return;
+    if (key !== v.join()) {
+      key = v.join(); squares = [];
+      for (let r = 0; r < v[2]; r++) for (let c = 0; c < v[3]; c++) squares.push((v[0] + r) * 11 + v[1] + c);
+      cells.style.padding = `${pc(CS / 2, w)} ${pc(CS / 2, w)}`;
+      cells.style.gridTemplate = `repeat(${v[2]},minmax(0,1fr))/repeat(${v[3]},minmax(0,1fr))`;
+      cells.innerHTML = squares.map(i => `<button type="button" data-i="${i}" tabindex="-1"></button>`).join("");
+      rove(squares[0]);
+    }
+    for (const c of cells.children) {
+      const i = +c.dataset.i, who = b[i] === T.KING ? "king" : b[i] ? one(PIECE[b[i]]) : dests.has(i) ? "empty, can move here" : "empty";
+      c.setAttribute("aria-label", nm(i) + ", " + who + (i === o.sel ? ", chosen" : ""));
+    }
+  };
+  if (onPick) {
+    cells.addEventListener("click", e => { const c = e.target.closest("button"); if (c) { rove(+c.dataset.i); onPick(+c.dataset.i); } });
+    cells.addEventListener("keydown", e => {
+      const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const n = +key.split(",")[3], p = squares.indexOf(at), r = Math.floor(p / n) + step[0], c = p % n + step[1];
+      if (r < 0 || c < 0 || c >= n || r * n + c >= squares.length) return;
+      rove(squares[r * n + c]);
+      cells.children[r * n + c].focus();
+    });
+  }
+  return M;
+}
+
+/* ---------- Learn: which view, which rules, and what has been solved ---------- */
+const isMap = o => !!o && typeof o === "object" && !Array.isArray(o);
+const learn = (() => {
+  const s = LS.get("viking.learn", null) || {};
+  return { view: ["rules", "play", "you"].includes(s.view) ? s.view : "rules", set: L.SETS.includes(s.set) ? s.set : null, rule: String(s.rule || "start"), done: isMap(s.done) ? s.done : {}, best: isMap(s.best) ? s.best : {} };
+})();
+const saveLearn = () => LS.set("viking.learn", learn);
+const learnSet = () => learn.set || (L.SETS.find(n => S.game && n === presetOf(S.game.rules)) ?? "historical");
+const learnRules = () => T.PRESETS[learnSet()];
+const press = (id, value) => { for (const b of $(id).children) b.setAttribute("aria-pressed", String(b.dataset.v === value)); };
+seg("learnSeg", v => { learn.view = v; saveLearn(); renderLearn(); });
+seg("learnSet", v => { learn.set = v; saveLearn(); renderRules(); if (mg) openGame(mg.id); renderLearn(); });
+function renderLearn() {
+  press("learnSeg", learn.view); press("learnSet", learnSet());
+  for (const v of ["rules", "play", "you"]) $("learn-" + v).hidden = v !== learn.view;
+  $("learnSet").hidden = learn.view === "you";
+  if (learn.view !== "play") stopClock();
+  if (learn.view === "rules") showExample(learn.rule);
+  else if (learn.view === "play") { if (mg) $("mgList").hidden = true; else listGames(); }
+  else renderYou();
+}
+
+/* ---------- the rules by example ---------- */
+let ex = null, exRun = null;
+const exBoard = miniBoard($("exBoard"));
+function showExample(id, focus) {
+  const list = L.examples(learnSet()), i = Math.max(0, list.findIndex(e => e.id === id)), e = list[i];
+  ex = e; exRun = null; learn.rule = e.id; saveLearn();
+  $("exTitle").textContent = say(e.title); $("exCount").textContent = `${i + 1} of ${list.length}`;
+  $("exText").textContent = say(e.text); $("exSay").textContent = "";
+  $("exPlay").textContent = "Play it";
+  $("exBack").disabled = i === 0;
+  $("exNext").textContent = i === list.length - 1 ? "Mini games" : "Next";
+  $("exBack").onclick = () => showExample(list[i - 1].id);
+  $("exNext").onclick = () => { if (i < list.length - 1) showExample(list[i + 1].id); else { learn.view = "play"; saveLearn(); renderLearn(); $("learnSeg").children[1].focus(); } };
+  const b = L.boardOf(e), v = L.viewOf(e), R = learnRules(), sel = e.show ? (v[0] + e.show[0]) * 11 + v[1] + e.show[1] : -1;
+  exBoard.draw(b, { view: v, R, sel, dests: sel < 0 ? [] : T.legalMoves(b, T.sideOf(b[sel]), R).filter(m => ((m / 121) | 0) === sel).map(m => m % 121) });
+  const groups = [...new Set(list.map(x => x.group))];
+  $("exIndex").innerHTML = groups.map(g => `<h3>${esc(g)}</h3><div>${list.filter(x => x.group === g).map(x => `<button type="button" class="btn" data-id="${x.id}"${x === e ? ` aria-current="true"` : ""}>${esc(x.name)}</button>`).join("")}</div>`).join("");
+  if (focus) { $("exTitle").focus({ preventScroll: true }); $("learnSet").scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); }
+}
+$("exIndex").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showExample(b.dataset.id, true); });
+$("exPlay").onclick = async () => {
+  const e = ex, run = exRun = {}, b = L.boardOf(e), view = L.viewOf(e), R = learnRules(), steps = L.stepsOf(e), going = () => exRun === run && S.view === "learn";
+  $("exSay").textContent = "";
+  exBoard.draw(b, { view, R });
+  await sleep(350);
+  for (const [i, s] of steps.entries()) {
+    if (!going()) return;
+    const u = T.play(b, s.m, R), end = i === steps.length - 1 && s.ends;
+    // stuck and repetition are not seen by play(): the side that has just moved, or the attackers, have won
+    const won = !end ? null : u.win >= 0 ? u.win : s.ends === "repetition" ? 0 : T.sideOf(u.v);
+    exBoard.draw(b, { view, R, last: s.m, anim: { m: s.m, caps: u.caps }, happy: u.caps.length ? s.m % 121 : -1, won });
+    if (s.say) $("exSay").textContent = say(s.say);
+    await sleep(animDur(s.m) + (e.quick ? 450 : i < steps.length - 1 ? 1500 : 200));
+  }
+  if (going()) $("exPlay").textContent = "Play again";
+};
+
+/* ---------- mini games ---------- */
+// mg: the open game { id, g, list, R, i, p, start, b, view, stage, sel, run }, or null while the list shows.
+// stage: spot, move, busy, wrong, done or over (and ready, before the timed round); run: a move is being shown.
+let mg = null, clock = null;
+const mgBoard = miniBoard($("mgBoard"), i => pickSquare(i));
+const doneKey = (game, id) => [game, learnSet(), id].join(".");
+const pieces = n => counted(n, "piece");
+function verdict(ok, text) { $("mgSay").innerHTML = (ok == null ? "" : `<span class="verdict${ok ? "" : " no"}">${ok ? "Yes" : "Not quite"}</span> `) + esc(say(text)); }
+function listGames() {
+  mg = null; stopClock();
+  $("mgPlay").hidden = true; $("mgList").hidden = false;
+  $("mgList").innerHTML = L.GAMES.map(g => {
+    const list = L.puzzles(g.id, learnSet()), n = list.filter(p => learn.done[doneKey(g.id, p.id)]).length, top = learn.best[learnSet()];
+    const note = g.timed ? (top ? `Your best: ${pieces(+top || 0)}` : "Not played yet") : n === list.length ? `All ${n} solved` : `${n} of ${list.length} solved`;
+    return `<button type="button" data-id="${g.id}">${icon(cast[g.icon], g.mood, 45)}<span><b>${esc(g.name)}</b><span>${esc(g.about)}</span><span class="muted">${esc(note)}</span></span></button>`;
+  }).join("");
+}
+$("mgList").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openGame(b.dataset.id, true); });
+$("mgBack").onclick = () => { const id = mg?.id; listGames(); $("mgList").querySelector(`[data-id="${id}"]`)?.focus(); };
+// Opens a mini game at its first unsolved position
+function openGame(id, focus) {
+  stopClock();
+  const g = L.GAMES.find(x => x.id === id), list = L.puzzles(id, learnSet());
+  mg = { id, g, list, R: learnRules(), i: 0 };
+  $("mgList").hidden = true; $("mgPlay").hidden = false;
+  $("mgTitle").textContent = g.name;
+  if (g.timed) readyClock();
+  else { const first = list.findIndex(p => !learn.done[doneKey(id, p.id)]); loadPuzzle(Math.max(0, first)); }
+  if (focus) { $("mgTitle").focus({ preventScroll: true }); $("learnSet").scrollIntoView({ block: "start" }); }
+}
+function loadPuzzle(i) {
+  const p = mg.list[i], turns = L.turnsOf(p);
+  // The first time as drawn; after that turned or mirrored, so that it is a new position to look at
+  const t = L.turned(p, learn.done[doneKey(mg.id, p.id)] ? turns[(Math.random() * turns.length) | 0] : 0);
+  Object.assign(mg, { i, p: { ...p }, start: t.board, view: t.view, run: null });
+  resetPuzzle();
+}
+function resetPuzzle() {
+  const { p } = mg;
+  Object.assign(mg, { b: mg.start.slice(), stage: p.goal === "save" && p.spot == null ? "spot" : "move", sel: -1, run: null });
+  if (p.spot != null) mg.sel = p.spot;
+  $("mgBoard").hidden = false;
+  $("mgAsk").innerHTML = `<b>${esc(say("You are the " + (p.side ? "{defs}" : "{atts}") + "."))}</b> ${esc(say(p.ask))}`;
+  $("mgSay").textContent = p.goal !== "save" ? "" : mg.stage === "spot" ? "Tap the piece that is in danger." : "Now make a move that saves it.";
+  buttons("Skip", false, true);
+  drawPuzzle(); drawDots();
+}
+function buttons(next, primary, show) { $("mgNext").textContent = next; $("mgNext").classList.toggle("primary", primary); $("mgNext").disabled = false; $("mgShow").textContent = "Show me"; $("mgShow").disabled = !show; }
+const destsOf = i => T.legalMoves(mg.b, mg.p.side, mg.R).filter(m => ((m / 121) | 0) === i).map(m => m % 121);
+function drawPuzzle(o = {}) { mgBoard.draw(mg.b, { view: mg.view, R: mg.R, sel: mg.sel, dests: mg.sel >= 0 && mg.stage === "move" ? destsOf(mg.sel) : [], red: mg.stage === "move" && mg.p.spot != null ? [mg.p.spot] : [], ...o }); }
+function drawDots() {
+  const n = mg.list.filter(p => learn.done[doneKey(mg.id, p.id)]).length;
+  $("mgDots").innerHTML = mg.list.map((p, i) => learn.done[doneKey(mg.id, p.id)] ? `<i class="done${i === mg.i ? " now" : ""}">${icon(cast.king, i === mg.i && mg.stage === "done" ? "happy" : null, 22)}</i>` : `<i${i === mg.i ? ` class="now"` : ""}></i>`).join("");
+  $("mgDots").setAttribute("role", "img");
+  $("mgDots").setAttribute("aria-label", `Position ${mg.i + 1} of ${mg.list.length}, ${n} solved`);
+}
+function pickSquare(i) {
+  if (!mg || mg.run || ["done", "over", "ready"].includes(mg.stage)) return;
+  if (mg.stage === "wrong") resetPuzzle();
+  const { p, b, R } = mg;
+  if (mg.stage === "spot") {
+    const r = L.spot(b, p.side, i, R);
+    verdict(r.ok, r.text);
+    if (!r.ok) return;
+    p.spot = i; mg.stage = "move"; mg.sel = i;
+    drawPuzzle();
+    return;
+  }
+  if (mg.sel >= 0 && destsOf(mg.sel).includes(i)) { tryMove(mg.sel * 121 + i); return; }
+  if (T.sideOf(b[i]) === p.side) { mg.sel = mg.sel === i ? -1 : i; $("mgSay").textContent = ""; }
+  else if (mg.sel >= 0) { mg.sel = -1; verdict(null, "That piece can't get there. Pieces slide in a straight line and can't jump."); }
+  else verdict(null, `Choose one of your ${p.side ? "{defs}" + (b.includes(T.KING) ? " or the king" : "") : "{atts}"} first.`);
+  drawPuzzle();
+}
+async function tryMove(m, shown) {
+  if (mg.timed) return tryQuick(m);
+  const g = mg, { p, b, R } = g, run = g.run = {}, going = () => mg === g && g.run === run;
+  const r = L.judge(p, b, m, R), u = T.play(b, m, R);
+  g.sel = -1; g.stage = "busy";
+  drawPuzzle({ last: m, anim: { m, caps: u.caps }, happy: u.caps.length ? m % 121 : -1 });
+  buttons(r.ok ? "Next" : "Try again", r.ok, false); $("mgNext").disabled = true;
+  await sleep(animDur(m) + 150);
+  if (!going()) return;
+  verdict(shown ? null : r.ok, r.text);
+  if (r.ok) {
+    g.stage = "done";
+    if (!shown) { learn.done[doneKey(g.id, p.id)] = 1; saveLearn(); }
+    drawPuzzle({ last: m, won: p.side, ways: p.goal === "fork" ? r.path : null });
+    drawDots();
+  } else {
+    const marks = () => ({ red: p.goal === "fork" || p.goal === "block" ? [] : r.path.filter(i => !b[i] || T.sideOf(b[i]) === p.side), ways: p.goal === "fork" ? r.path.filter(i => !b[i]) : null });
+    if (r.then >= 0) { // the other side's answer shows what was wrong
+      await sleep(900);
+      if (!going()) return;
+      const v = T.play(b, r.then, R);
+      drawPuzzle({ last: r.then, anim: { m: r.then, caps: v.caps }, happy: r.then % 121, ways: p.goal === "block" && p.deep ? r.path : null });
+      await sleep(animDur(r.then) + 150);
+      if (!going()) return;
+    } else drawPuzzle({ last: m, ...marks() });
+    g.stage = "wrong";
+  }
+  g.run = null;
+  buttons(r.ok ? (g.i === g.list.length - 1 ? "Finish" : "Next") : "Try again", true, !r.ok);
+}
+$("mgShow").onclick = () => {
+  if (!mg || mg.run) return;
+  if (mg.stage === "over") { openGame(nextGame().id, true); return; }
+  if (mg.timed) { startClock(false); return; }
+  resetPuzzle();
+  const { p, b, R } = mg;
+  if (p.goal === "save" && p.spot == null) p.spot = [...L.inDanger(b, p.side, R)][0];
+  tryMove(L.bestSolution(p, b, R, mg.view), true);
+};
+$("mgNext").onclick = () => {
+  if (!mg || (mg.run && !clock)) return; // the timed round can be stopped at any moment
+  if (mg.timed) { if (mg.stage === "ready") startClock(true); else if (mg.stage === "over") readyClock(true); else endClock(); return; }
+  if (mg.stage === "wrong") resetPuzzle();
+  else if (mg.stage === "over") loadPuzzle(0);
+  else if (mg.i < mg.list.length - 1) loadPuzzle(mg.i + 1);
+  else endRound();
+};
+function endRound() {
+  const left = mg.list.filter(p => !learn.done[doneKey(mg.id, p.id)]).length;
+  mg.stage = "over"; mg.i = -1; mg.sel = -1;
+  $("mgBoard").hidden = true;
+  $("mgAsk").innerHTML = `<b>${left ? "That's the round." : "All solved!"}</b> ${left ? `${left === 1 ? "One is" : left + " are"} still open. Play again to have another go.` : "Play again and the positions come up turned round or mirrored."}`;
+  $("mgSay").textContent = "";
+  drawDots();
+  $("mgDots").setAttribute("aria-label", `${mg.list.length - left} of ${mg.list.length} solved`);
+  offerNext();
+}
+
+const nextGame = () => L.GAMES[(L.GAMES.indexOf(mg.g) + 1) % L.GAMES.length];
+function offerNext() { buttons("Play again", true, true); $("mgShow").textContent = nextGame().name; }
+
+/* the timed round */
+function readyClock(again) {
+  const side = again ? 1 - mg.p.side : 1;
+  Object.assign(mg, { timed: true, stage: "ready", score: 0, run: null, p: { side } });
+  newQuick();
+  $("mgAsk").innerHTML = `<b>${esc(say(`You are the ${side ? "{defs}" : "{atts}"}.`))}</b> ${esc(say(`Take as many ${side ? "{atts}" : "{defs}"} as you can in sixty seconds. Every board has at least one to take.`))}`;
+  $("mgSay").textContent = "";
+  $("mgDots").removeAttribute("role"); $("mgDots").removeAttribute("aria-label"); $("mgDots").textContent = "";
+  $("mgNext").textContent = "Start"; $("mgNext").classList.add("primary"); $("mgNext").disabled = false;
+  $("mgShow").textContent = "No clock"; $("mgShow").disabled = false;
+}
+function newQuick() {
+  const q = L.quickPosition(mg.p.side, mg.R);
+  Object.assign(mg, { p: q, b: q.board, start: q.board.slice(), view: q.view, sel: -1 });
+  drawPuzzle();
+}
+function showClock() {
+  const s = Math.ceil(clock.left / 1000);
+  $("mgDots").innerHTML = `<span class="clock">${clock.timed ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} · ` : ""}${mg.score} taken</span>`;
+}
+function startClock(timed) {
+  const c = clock = { timed, left: 60000, at: performance.now() };
+  mg.stage = "move"; mg.score = 0;
+  $("mgSay").textContent = "";
+  $("mgNext").textContent = "Stop"; $("mgNext").classList.remove("primary"); $("mgShow").disabled = true;
+  showClock();
+  c.timer = setInterval(() => {
+    const now = performance.now(), gone = now - c.at;
+    c.at = now;
+    if (!c.timed || document.hidden || S.view !== "learn" || document.querySelector("dialog[open]")) return; // the clock waits
+    c.left -= Math.min(gone, 1000);
+    if (c.left <= 0) endClock(); else showClock();
+  }, 200);
+}
+function stopClock() { if (!clock) return; clearInterval(clock.timer); clock = null; if (mg?.timed) { mg.run = null; readyClock(); } }
+function endClock() {
+  const { timed } = clock, n = mg.score, top = +learn.best[learnSet()] || 0;
+  clearInterval(clock.timer); clock = null;
+  Object.assign(mg, { stage: "over", sel: -1, run: null });
+  drawPuzzle();
+  if (timed && n > top) { learn.best[learnSet()] = n; saveLearn(); }
+  $("mgAsk").innerHTML = `<b>${timed ? "Time!" : "Done."}</b> You took ${pieces(n)}.${timed && n ? n > top ? " That is your best so far." : ` Your best is ${top}.` : ""}`;
+  $("mgSay").textContent = "";
+  $("mgDots").innerHTML = "";
+  offerNext();
+}
+async function tryQuick(m) {
+  const g = mg, run = g.run = {}, c = clock, u = T.play(g.b, m, g.R), n = u.caps.length, going = () => mg === g && g.run === run && clock === c;
+  g.sel = -1;
+  if (n) { g.score += n; showClock(); }
+  drawPuzzle({ dests: [], last: m, anim: { m, caps: u.caps }, happy: n ? m % 121 : -1 });
+  if (n) $("mgSay").textContent = n > 1 ? `${n} at once!` : "";
+  else { T.unplay(g.b, u); const why = L.judge(g.p, g.b, m, g.R).text; T.play(g.b, m, g.R); verdict(null, why); }
+  await sleep(animDur(m) + (n ? 260 : 900));
+  if (!going()) return;
+  g.run = null;
+  if (n) newQuick(); else { g.b = g.start.slice(); drawPuzzle(); }
+}
+
+/* ---------- how you're doing ---------- */
+const scans = new Map(); // what readGame() found in each game, so that a game is only read again when it has changed
+let youRun = null;
+const rated = g => g.moves?.some(m => m.by === "human" && m.rating);
+async function renderYou() {
+  const run = youRun = {}, games = S.games.filter(rated).sort((a, b) => b.startedAt - a.startedAt).slice(0, 30), notes = [];
+  let since = performance.now();
+  if (!$("advice").innerHTML) $("advice").innerHTML = `<p class="muted">Looking through your games…</p>`;
+  renderStats();
+  for (const g of games) {
+    const stamp = g.updatedAt + ":" + g.moves.length, old = scans.get(g.id);
+    if (old?.stamp === stamp) { notes.push(old.notes); continue; }
+    let found = [];
+    try { found = L.readGame(g); } catch (e) { console.warn("Could not read game", g.id, e); }
+    scans.set(g.id, { stamp, notes: found }); notes.push(found);
+    if (performance.now() - since > 30) { await sleep(0); if (youRun !== run) return; since = performance.now(); }
+  }
+  if (youRun === run) showAdvice(L.advise(notes));
+}
+const practise = (id, set, label) => `<button type="button" class="btn primary" data-game="${id}" data-set="${set || ""}">${esc(label || "Practise: " + L.GAMES.find(g => g.id === id).name)}</button>`;
+const ordinal = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+let moments = [];
+function showAdvice(a) {
+  moments = [];
+  const learnt = a.praise ? `<div class="card"><h3>What you do well</h3><p>${esc(a.praise.text)}</p></div>` : "";
+  if (!a.enough) {
+    $("advice").innerHTML = `<div class="card"><h3>Not enough games yet</h3><p>${a.moves ? `The coach has seen ${counted(a.moves, "move")} of yours so far, which is too few to tell a habit from a one-off.` : "The coach hasn't seen you play yet."} Play a game to the end and come back. The coach looks for mistakes that keep coming up, and shows them on positions from your own games.</p>
+      <p>Until then, these are a good start:</p><div class="linebtns">${["capture", "escape", "block"].map(id => practise(id, "", L.GAMES.find(g => g.id === id).name)).join("")}</div></div>`;
+    return;
+  }
+  const cards = a.advice.length ? a.advice : a.single ? [a.single] : [];
+  const none = a.games < 3 ? ["No habit to see yet", `The coach went through ${counted(a.moves, "move")} from ${a.games === 1 ? "one game" : a.games + " games"}. No one kind of mistake came up three times, and that is too little play to say more. Check again after a few more games.`]
+    : ["No habit to break", `The coach went through ${counted(a.moves, "move")} from ${a.games} games and found no mistake that keeps coming back.`];
+  $("advice").innerHTML = (a.advice.length ? "" : `<div class="card"><h3>${none[0]}</h3><p>${none[1]}</p></div>`) + cards.map((x, i) => `<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>
+      <div class="moment"><div id="moment${i}"></div><div>${momentText(x.moment)}${x.tip ? `<p class="tip">${esc(x.tip)}</p>` : ""}
+      <div class="linebtns"><button type="button" class="btn" data-moment="${i}">Play ${x.moment.best >= 0 ? "both moves" : "the move"}</button>${practise(x.game || "capture", presetOf(x.moment.game.rules))}</div></div></div></div>`).join("") + learnt;
+  cards.forEach((x, i) => {
+    const n = x.moment, M = miniBoard($("moment" + i)), arrows = [[n.game.moves[n.ply].a, "#c4412f"], ...(n.best >= 0 ? [[n.best, "#e9ae1c"]] : [])];
+    moments.push({ n, M, still: () => M.draw(n.board, { view: [0, 0, 11, 11], R: n.game.rules, arrows }), run: null });
+    moments[i].still();
+  });
+}
+// One moment from a saved game: what the player did and what the coach would have done
+function momentText(n) {
+  const g = n.game, R = g.rules, m = g.moves[n.ply].a, mine = effects(n.board, m, n.me, R).bad, theirs = n.best >= 0 ? effects(n.board, n.best, n.me, R).good : [];
+  const day = new Date(g.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  return `<p class="muted">From your game on ${esc(day)}, playing the ${WHO[n.me]}: your ${ordinal(n.own)} move.</p>
+    <p><i class="key mine"></i>You played <b>${mvName(m)}</b>${mine.length ? ", which " + esc(join(mine)) : ""}.${n.taken ? " It was taken on the next move." : ""}</p>` +
+    (n.best >= 0 ? `<p><i class="key better"></i>Better was <b>${mvName(n.best)}</b>${theirs.length ? ", which " + esc(join(theirs)) : ", which keeps a stronger position"}.</p>` : "");
+}
+async function showMoment(i) {
+  const s = moments[i], { n, M } = s, R = n.game.rules, run = s.run = {}, view = [0, 0, 11, 11], going = () => s.run === run && moments[i] === s && S.view === "learn";
+  const lines = [n.game.moves.slice(n.ply, n.ply + 2).map(x => x.a), n.best >= 0 ? [n.best] : []];
+  for (const line of lines) {
+    const b = n.board.slice();
+    if (!line.length) continue;
+    M.draw(b, { view, R });
+    await sleep(500);
+    for (const m of line) {
+      if (!going()) return;
+      const u = T.play(b, m, R);
+      M.draw(b, { view, R, last: m, anim: { m, caps: u.caps }, happy: u.caps.length ? m % 121 : -1 });
+      await sleep(animDur(m) + 1000);
+    }
+  }
+  if (going()) s.still();
+}
+$("learn-you").addEventListener("click", e => {
+  const b = e.target.closest("[data-moment],[data-game]");
+  if (!b) return;
+  if (b.dataset.moment) { showMoment(+b.dataset.moment); return; }
+  if (L.SETS.includes(b.dataset.set)) learn.set = b.dataset.set;
+  learn.view = "play"; saveLearn(); renderRules();
+  openGame(b.dataset.game); renderLearn();
+  $("mgTitle").focus({ preventScroll: true }); $("learnSeg").scrollIntoView({ block: "start" });
+});
+function renderStats() {
+  const done = S.games.filter(g => g.result && g.result.reason !== "abandoned" && g.moves.some(m => m.by === "human"));
+  const wins = done.filter(g => g.result.winner === g.humanPlayer).length;
+  const hm = done.flatMap(g => g.moves.filter(m => m.by === "human" && m.rating));
+  const acc = hm.length ? Math.round(100 * hm.filter(m => m.rating === "best" || m.rating === "good").length / hm.length) : 0;
+  const bl = done.length ? (hm.filter(m => m.rating === "blunder").length / done.length).toFixed(1) : "0";
+  $("statLine").textContent = done.length ? `Won ${wins} of ${counted(done.length, "finished game")} · ${acc}% of moves best or good · ${bl} blunders a game` : "";
+  const recent = done.slice(0, 12).reverse();
+  $("accCard").hidden = !recent.length;
+  $("statNote").textContent = "How many of your moves were best or good, in " + (recent.length === 1 ? "your last game" : `your last ${recent.length} games, oldest first`) + ":";
+  $("accBars").innerHTML = recent.map(g => { const a = accOf(g) ?? 0; return `<div class="bar"><span>${esc(SIDE[g.humanPlayer])} ${g.result.winner === g.humanPlayer ? "W" : g.result.winner == null ? "D" : "L"}</span><i style="width:${Math.max(2, a)}%;background:${a >= 70 ? "var(--ok)" : a >= 45 ? "var(--warn)" : "var(--bad)"}"></i><em>${a}%</em></div>`; }).join("");
+}
+
+/* tabs */
+for (const b of document.querySelectorAll("nav button")) b.onclick = () => {
+  S.view = b.dataset.v;
+  for (const x of document.querySelectorAll("nav button")) x.setAttribute("aria-selected", String(x === b));
+  for (const v of ["play", "learn", "games"]) $("v-" + v).hidden = v !== S.view;
+  if (S.view === "learn") renderLearn();
+};
+
+/* ---------- saving ---------- */
+let db = null, dbState = "connecting", writing = new Map();
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 2600); }
+const unsaved = new Map(); // games that could not be saved to the page's database, and why
+function upsertLocal(g) {
+  const i = S.games.findIndex(x => x.id === g.id);
+  if (i >= 0) S.games[i] = g; else S.games.unshift(g);
+}
+function persist(g = S.game) {
+  if (!g.moves.length) { LS.set("viking.current", g); return; }
+  const snap = JSON.parse(JSON.stringify(g));
+  upsertLocal(snap);
+  LS.set("viking.current", S.game);
+  const pend = LS.get("viking.pending", {}); pend[snap.id] = snap; LS.set("viking.pending", pend);
+  flush(snap.id);
+}
+async function flush(id) {
+  if (!db) return;
+  if (writing.get(id)) { writing.set(id, "again"); return; }
+  writing.set(id, true);
+  try {
+    for (;;) {
+      const rec = LS.get("viking.pending", {})[id];
+      if (!rec) break;
+      await db.doc("games/" + id).set(rec);
+      unsaved.delete(id);
+      const pend = LS.get("viking.pending", {});
+      if (pend[id] && pend[id].updatedAt === rec.updatedAt) { delete pend[id]; LS.set("viking.pending", pend); }
+      if (writing.get(id) !== "again") break;
+      writing.set(id, true);
+    }
+  } catch (e) {
+    unsaved.set(id, e?.code);
+    if (e && e.code === "unavailable") setTimeout(() => flush(id), 3000 + Math.random() * 2000);
+  } finally { writing.delete(id); renderGames(); }
+}
+async function connect() {
+  const timer = setTimeout(() => { if (dbState === "connecting") { dbState = "off"; renderGames(); } }, 10000);
+  try {
+    db = self.claude?.use ? await self.claude.use("db") : null;
+  } catch { db = null; }
+  clearTimeout(timer);
+  if (!db) { dbState = "off"; renderGames(); return; }
+  try {
+    const snap = await db.collection("games").orderBy("startedAt", "desc").limit(1000).get();
+    const remote = snap.docs.map(d => d.data()).filter(Boolean);
+    const seen = new Set(S.games.map(x => x.id));
+    for (const r of remote) if (!seen.has(r.id)) S.games.push(r);
+    S.games.sort((a, b) => b.startedAt - a.startedAt);
+    dbState = "ok";
+  } catch { dbState = "ok"; }
+  for (const id of Object.keys(LS.get("viking.pending", {}))) flush(id);
+  renderGames(); if (S.view === "learn" && learn.view === "you") renderYou();
+}
+
+/* ---------- games ---------- */
+const accOf = g => { const hm = g.moves.filter(m => m.by === "human" && m.rating); return hm.length ? Math.round(100 * hm.filter(m => m.rating === "best" || m.rating === "good").length / hm.length) : null; };
+const resultText = g => !g.result ? "In progress" : g.result.winner == null ? (g.result.reason === "abandoned" ? "Abandoned" : "Draw") : g.result.winner === g.humanPlayer ? "Won" : "Lost";
+function renderGames() {
+  if (S.view !== "games") return;
+  const rows = S.games.filter(g => g.moves && g.moves.length);
+  $("gameRows").innerHTML = rows.map(g => `<tr><td>${esc(new Date(g.startedAt).toLocaleDateString(undefined, { day: "numeric", month: "short" }))}</td><td>${esc(RULE_NAME[presetOf(g.rules || {})])}</td><td>${esc(SIDE[g.humanPlayer])}</td><td>${esc(opponentName(g.opponent))}</td><td>${esc(resultText(g))}</td><td>${g.moves.length}</td><td>${accOf(g) == null ? "–" : accOf(g) + "%"}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">No games yet. Finish a game and it appears here.</td></tr>`;
+  const failed = [...unsaved.values()];
+  $("storeNote").textContent = (dbState === "off" ? "This page's database could not be reached, so your games are saved on this device only. Export them below to keep a copy. "
+    : failed.includes("quota_exceeded") ? "The page's database is full, so " + (failed.length === 1 ? "one game is" : failed.length + " games are") + " saved on this device only. Export your games, then ask Claude to clear old ones. "
+    : failed.length ? (failed.length === 1 ? "One game" : failed.length + " games") + " could not be saved to the page's database yet and will be tried again. Until then " + (failed.length === 1 ? "it is" : "they are") + " saved on this device. "
+    : "Every game is saved as you play, and Claude can read the saved games for training. ") +
+    "Each move is stored with its training action index (r1*1331 + c1*121 + r2*11 + c2), who played it, the coach's best move and how much you lost against it.";
+}
+const jsonl = () => S.games.filter(g => g.moves && g.moves.length).map(g => JSON.stringify(g)).join("\n") + "\n";
+$("dlBtn").onclick = async () => {
+  try {
+    const dl = self.claude?.use ? await self.claude.use("downloads") : null;
+    if (!dl) throw { code: "unavailable" };
+    await dl.save({ filename: "viking_games_" + new Date().toLocaleDateString("en-CA") + ".jsonl.txt", data: jsonl() });
+    toast("Saved.");
+  } catch (e) {
+    if (e && e.code === "declined") return;
+    $("exportBox").hidden = false; $("exportBox").value = jsonl();
+    toast("Download isn't available here, so the games are shown below to copy.");
+  }
+};
+$("copyBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText(jsonl()); toast("Copied " + S.games.filter(g => g.moves.length).length + " games."); }
+  catch { $("exportBox").hidden = false; $("exportBox").value = jsonl(); $("exportBox").select(); toast("Select the text below and copy it."); }
+};
+document.querySelector('[data-v="games"]').addEventListener("click", renderGames);
+
+/* ---------- boot ---------- */
+$("coords").innerHTML = COORDS;
+function start(data) {
+  if (data?.cast && !LS.get("viking.cast", null)) cast = validCast(data.cast);
+  applyCast();
+  const prefs = LS.get("viking.prefs", null);
+  if (prefs) {
+    // Choices saved before there were rule sets move to the new default, once. Saved games keep their rules.
+    if (!prefs.rules?.preset) { prefs.rules = { ...T.PRESETS.historical }; LS.set("viking.prefs", prefs); }
+    pendingSide = prefs.side; pendingLevel = prefs.level; pendingRules = T.PRESETS[prefs.rules.preset] || prefs.rules;
+    for (const x of $("sideSeg").querySelectorAll("button")) x.setAttribute("aria-pressed", String(+x.dataset.v === pendingSide));
+    if (VERSIONS.length && prefs.opponent === "self-play") pendingKind = "self-play";
+    if (VERSIONS.some(v => v.id === prefs.net)) pendingNet = prefs.net;
+    if (prefs.lookAhead in LOOK_AHEAD) pendingLook = prefs.lookAhead;
+    showOpponent();
+  }
+  const pend = LS.get("viking.pending", {});
+  S.games = Object.values(pend).sort((a, b) => b.startedAt - a.startedAt);
+  if (typeof data?.threats === "boolean") S.threats = data.threats;
+  const g = data?.game || LS.get("viking.current", null);
+  const playable = g && g.v === 1 && (g.moves.length || g.rules.preset); // a game nobody has moved in yet starts afresh under the new rules
+  begin(playable ? g : newRecord(pendingSide, pendingOpponent(), { ...pendingRules }));
+  self.claude?.hot?.snapshot?.(() => ({ game: S.game, threats: S.threats, cast }));
+  connect();
+}
+self.claude?.hot?.ready ? self.claude.hot.ready(start) : start(self.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

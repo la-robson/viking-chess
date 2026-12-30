@@ -1,0 +1,38 @@
+# A/B config: fresh run with the new attacker-favouring reward shaping.
+# Compare against a legacy-reward run (config.yaml) under the SAME rule set.
+# Start fresh (no resume) because reward shaping changes what the policy learns.
+training_iterations: 5000
+steps_per_iteration: 40960
+checkpoint_frequency: 5
+max_pool_per_role: 10
+use_elo_ranking: true
+n_envs: 16
+
+device: auto
+network_architecture: resnet
+opponent_mcts_sims: 0
+
+rule_config:
+  king_capture_mode: "2_way_outside_throne"
+  edge_is_anvil: true
+  corner_is_anvil: true
+  # --- new reward shaping ---
+  reward_mode: "attacker_v2"   # potential-based king-capture gradient + timeout = attacker loss
+  shaping_weight: 3.0          # scale of the shaping signal (terminal win/loss is +/-10)
+  shaping_gamma: 0.99          # discount used in F = gamma*Phi(s') - Phi(s)
+
+ppo_hyperparams:
+  learning_rate: 0.0003
+  n_steps: 512
+  batch_size: 128
+  n_epochs: 5
+  gamma: 0.995
+  ent_coef: 0.015
+  clip_range: 0.2
+
+policy_kwargs:
+  features_extractor_kwargs:
+    features_dim: 128
+  net_arch:
+    pi: [128, 128, 128]
+    vf: [128, 128, 128]

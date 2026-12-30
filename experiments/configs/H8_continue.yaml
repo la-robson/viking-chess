@@ -1,0 +1,51 @@
+# H8, continued from its iteration-10 checkpoint with the pool-pruning fix. The KL anchor
+# stays on the H8a warm start and the schedule resumes at update 10. Iteration n of this
+# run is iteration n + 10 of H8.
+checkpoint_frequency: 10
+device: cpu
+fine_tune:
+  anchor_attacker_model: pretrained_h8/bc_attacker
+  anchor_defender_model: pretrained_h8/bc_defender
+  critic_warmup_updates: 0
+  kl_decay_updates: 100
+  kl_end: 0.1
+  kl_start: 1.0
+  policy_ramp_updates: 0
+  start_update: 10
+fixed_opponents:
+  heuristic: 0.15
+  heuristic_soft: 0.2
+  random: 0.05
+  scripted: 0.1
+max_pool_per_role: 10
+n_envs: 16
+network_architecture: spatial
+opponent_mcts_sims: 0
+policy_kwargs:
+  destination_head: true
+  features_extractor_kwargs:
+    blocks: 6
+    channels: 64
+    rays: true
+ppo_hyperparams:
+  batch_size: 256
+  clip_range: 0.1
+  ent_coef: 0.0
+  gamma: 0.995
+  learning_rate: 5.0e-05
+  n_epochs: 2
+  n_steps: 512
+resume_attacker_model: runs/run_20261220_234941/models/ppo_attacker_iter_10
+resume_defender_model: runs/run_20261220_234941/models/ppo_defender_iter_10
+reward_shaping:
+  weight: 3.0
+rule_config:
+  corner_is_anvil: true
+  edge_is_anvil: true
+  king_capture_mode: 2_way_outside_throne
+  reward_mode: sparse
+save_replay_gifs: false
+steps_per_iteration: 8192
+train_device: mps
+training_iterations: 5000
+use_elo_ranking: false

@@ -1,0 +1,122 @@
+[
+    {
+        "config": {
+            "king_capture_mode": "4_way",
+            "edge_is_anvil": true,
+            "corner_is_anvil": true
+        },
+        "status": "completed",
+        "time_seconds": 24.069350957870483,
+        "attacker_win_rate": 0.1535
+    },
+    {
+        "config": {
+            "king_capture_mode": "4_way",
+            "edge_is_anvil": true,
+            "corner_is_anvil": false
+        },
+        "status": "completed",
+        "time_seconds": 23.890447854995728,
+        "attacker_win_rate": 0.1655
+    },
+    {
+        "config": {
+            "king_capture_mode": "4_way",
+            "edge_is_anvil": false,
+            "corner_is_anvil": true
+        },
+        "status": "completed",
+        "time_seconds": 25.616053104400635,
+        "attacker_win_rate": 0.196
+    },
+    {
+        "config": {
+            "king_capture_mode": "4_way",
+            "edge_is_anvil": false,
+            "corner_is_anvil": false
+        },
+        "status": "completed",
+        "time_seconds": 25.96618914604187,
+        "attacker_win_rate": 0.216
+    },
+    {
+        "config": {
+            "king_capture_mode": "2_way_outside_throne",
+            "edge_is_anvil": true,
+            "corner_is_anvil": true
+        },
+        "status": "completed",
+        "time_seconds": 17.684581756591797,
+        "attacker_win_rate": 0.533
+    },
+    {
+        "config": {
+            "king_capture_mode": "2_way_outside_throne",
+            "edge_is_anvil": true,
+            "corner_is_anvil": false
+        },
+        "status": "completed",
+        "time_seconds": 18.128520965576172,
+        "attacker_win_rate": 0.5265
+    },
+    {
+        "config": {
+            "king_capture_mode": "2_way_outside_throne",
+            "edge_is_anvil": false,
+            "corner_is_anvil": true
+        },
+        "status": "completed",
+        "time_seconds": 18.96952486038208,
+        "attacker_win_rate": 0.5305
+    },
+    {
+        "config": {
+            "king_capture_mode": "2_way_outside_throne",
+            "edge_is_anvil": false,
+            "corner_is_anvil": false
+        },
+        "status": "completed",
+        "time_seconds": 19.721559762954712,
+        "attacker_win_rate": 0.537
+    },
+    {
+        "config": {
+            "king_capture_mode": "2_way_always",
+            "edge_is_anvil": true,
+            "corner_is_anvil": true
+        },
+        "status": "completed",
+        "time_seconds": 17.33989977836609,
+        "attacker_win_rate": 0.541
+    },
+    {
+        "config": {
+            "king_capture_mode": "2_way_always",
+            "edge_is_anvil": true,
+            "corner_is_anvil": false
+        },
+        "status": "completed",
+        "time_seconds": 17.537959337234497,
+        "attacker_win_rate": 0.555
+    },
+    {
+        "config": {
+            "king_capture_mode": "2_way_always",
+            "edge_is_anvil": false,
+            "corner_is_anvil": true
+        },
+        "status": "completed",
+        "time_seconds": 18.57853603363037,
+        "attacker_win_rate": 0.533
+    },
+    {
+        "config": {
+            "king_capture_mode": "2_way_always",
+            "edge_is_anvil": false,
+            "corner_is_anvil": false
+        },
+        "status": "completed",
+        "time_seconds": 19.00722360610962,
+        "attacker_win_rate": 0.573
+    }
+]

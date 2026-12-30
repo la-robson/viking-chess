@@ -1,0 +1,22 @@
+training_iterations: 1
+steps_per_iteration: 100
+checkpoint_frequency: 1
+use_elo_ranking: false
+n_envs: 4
+
+device: cpu
+network_architecture: resnet
+opponent_mcts_sims: 2
+
+ppo_hyperparams:
+  learning_rate: 0.0003
+  n_steps: 25
+  batch_size: 100
+  n_epochs: 1
+
+policy_kwargs:
+  features_extractor_kwargs:
+    features_dim: 128
+  net_arch:
+    pi: [32]
+    vf: [32]

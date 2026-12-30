@@ -1,0 +1,28 @@
+# Training output: checkpoints, TensorBoard logs and replay GIFs (about 18 GB).
+runs/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Elo state written by eval_elo.py: large, and full of paths into runs/
+elo_state.json
+
+# macOS and editor clutter
+.DS_Store
+.venv/
+.claude/
+
+# Warm-start data and models written by pretrain.py
+pretrained/
+pretrained_*/
+
+# Console output of the December 2026 runs: large, and tracebacks contain local paths
+experiments/logs/
+
+# Compiled C engine (fast_engine.py)
+build/
+
+# Games people played (game_log.py) and the desktop game settings
+games/
+gui_settings.json
