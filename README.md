@@ -62,6 +62,4 @@ They take two or three minutes. The ones for the phone version are skipped if No
 
 ## License
 
-You can use, change and share this for anything noncommercial, under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Commercial use isn't allowed. The libraries in `requirements.txt` have their own licenses.
-
-Required Notice: Copyright 2026 Lauren Robson (https://github.com/la-robson/viking-chess)
+Copyright © 2026 Lauren Robson. You can use, change and share this under the [GNU General Public License, version 3](LICENSE). If you share something built on it, you have to share that code under the same license too. The libraries in `requirements.txt` have their own licenses.
