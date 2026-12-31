@@ -1,6 +1,6 @@
 # A graph neural network that plays Hnefatafl
 
-Hnefatafl is a Viking board game: a king and 12 guards try to escape from the middle of the board, and 24 attackers try to stop them. I trained a graph neural network (GNN) to play it on my laptop, first by copying scripted players and then with reinforcement learning, by playing against itself.
+Hnefatafl is a Viking board game: a king and 12 guards try to escape from the middle of the board, and 24 attackers try to stop them. I trained a graph neural network (GNN) to play it on my laptop, first by copying scripted players and then with reinforcement learning, by playing against itself. There's a short write-up at [laurenrobson.com/viking](https://laurenrobson.com/viking).
 
 <img src="assets/start.png" width="199" alt="The starting position: the king in the middle, 12 guards around it, and six attackers on each side">
 
